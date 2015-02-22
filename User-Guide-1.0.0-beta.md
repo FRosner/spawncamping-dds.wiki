@@ -1,4 +1,4 @@
-# User Guide for DDS 1.0.0-alpha
+# User Guide for DDS 1.0.0-beta
 
 ## Importing DDS
 
