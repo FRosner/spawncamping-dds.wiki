@@ -26,6 +26,32 @@ The server can be stopped by calling the `stop()` function in the Spark shell.
 
 ## Available Functions
 
+### Summary Statistics
+
+#### summarize
+
+```scala
+summarize(readyToGroup: RDD[N])(implicit num: Numeric[N])
+```
+
+Shows some basic summary statistics for the given numerical RDD.
+
+#### groupAndSummarize
+
+```scala
+groupAndSummarize(readyToGroup: RDD[(K, N)])(implicit num: Numeric[N])
+```
+
+Shows some basic summary statistics for each of the groups defined by the given key. It is assumed that there are key-value pairs in each input row, where the key can be used for grouping.
+
+#### summarizeGroups
+
+```scala
+summarizeGroups(grouped: RDD[(K, Iterable[N])])(implicit num: Numeric[N])
+```
+
+Shows some basic summary statistics for each of the given groups. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD.
+
 ### Pie Charts
 
 #### groupAndPie
@@ -34,7 +60,7 @@ The server can be stopped by calling the `stop()` function in the Spark shell.
 groupAndPie(readyToGroup: RDD[(K, N)])(implicit num: Numeric[N])
 ```
 
-Computes a pie chart vizualizing the sum of the numeric values per group. The input assumes that there are key-value pairs in each row, where the key can be used for grouping. DDS will sum the values for each group.
+Computes a pie chart vizualizing the sum of the numeric values per group. It is assumed that there are key-value pairs in each input row, where the key can be used for grouping. DDS will sum the values for each group.
 
 #### pieGroups
 
@@ -42,5 +68,4 @@ Computes a pie chart vizualizing the sum of the numeric values per group. The in
 pieGroups(grouped: RDD[(K, Iterable[N])])(implicit num: Numeric[N])
 ```
 
-Computes a pie chart visualizing the sum of the numeric values per group. The input assumes that there is one row per group and is usually a result of a group-by operation on an RDD.
-
+Computes a pie chart visualizing the sum of the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD.
