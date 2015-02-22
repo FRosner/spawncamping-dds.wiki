@@ -1,3 +1,5 @@
+# User Guide for DDS 1.0.0-alpha
+
 ## Importing DDS
 
 In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions.
