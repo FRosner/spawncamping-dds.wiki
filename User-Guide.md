@@ -1,3 +1,27 @@
+## Importing DDS
+
+In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions.
+
+```sh
+./bin/spark-shell --driver-class-path spawncamping-dds-1.0.0-alpha.jar
+```
+
+```scala
+import de.frosner.dds.core.DDS._
+```
+
+## The Web UI
+
+DDS comes with a lightweight web server that serves the results and charts to your browser. It pushes JSON objects to the JavaScript front-end that will then display them using HTML, CSS and SVG. The server needs to be started once after the Spark shell has loaded. It can be used for the entire session. However, you can stop and restart it as often as you like.
+
+### Starting the server
+
+The server can be started by calling the `start()` function in the Spark shell.
+
+### Stopping the server
+
+The server can be stopped by calling the `stop()` function in the Spark shell.
+
 ## Available Functions
 
 ### Pie Charts
