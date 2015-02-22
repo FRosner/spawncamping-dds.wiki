@@ -31,7 +31,7 @@ The server can be stopped by calling the `stop()` function in the Spark shell.
 #### summarize
 
 ```scala
-summarize(readyToGroup: RDD[N])(implicit num: Numeric[N])
+summarize(numbers: RDD[N])(implicit num: Numeric[N])
 ```
 
 Shows some basic summary statistics for the given numerical RDD.
