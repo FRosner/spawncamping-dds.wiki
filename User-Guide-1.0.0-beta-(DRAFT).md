@@ -26,6 +26,8 @@ The server can be stopped by calling the `stop()` function in the Spark shell.
 
 ## Available Functions
 
+To get a list of all available functions use the `help()` function.
+
 ### Summary Statistics
 
 #### summarize
