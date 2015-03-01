@@ -29,7 +29,25 @@ The server can be stopped by calling the `stop()` function in the Spark shell.
 
 ## Available Functions
 
-To get a list of all available functions use the `help()` function.
+To get a list of all available functions use the `help()` function. Besides the functions based on RDDs, DDS offers a bunch of generic plotting functions not related to Spark. They can be used to plot charts or display tables in the browser from any data source you have.
+
+### Generic Plotting Functions
+
+#### line
+
+```scala
+line[N](values: Seq[N])(implicit num: Numeric[N])
+```
+
+Prints a line chart with the given values and a default label.
+
+#### lines
+
+```scala
+lines[N](labels: Seq[String], values: Seq[Seq[N]])(implicit num: Numeric[N])
+```
+
+Prints a line chart with multiple lines. The label `labels(x)` corresponds to the value sequence `values(x)`.
 
 ### Summary Statistics
 
