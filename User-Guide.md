@@ -82,7 +82,7 @@ table(head: Seq[String], rows: Seq[Seq[Any]])
 
 Prints a table with the given row-wise data. The `head(x)` corresponds to each column, e.g. `rows(0)(x)`.
 
-### Summary Statistics
+### RDD Functions
 
 #### summarize
 
@@ -107,8 +107,6 @@ summarizeGroups(grouped: RDD[(K, Iterable[N])])(implicit num: Numeric[N])
 ```
 
 Shows some basic summary statistics for each of the given groups. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD.
-
-### Pie Charts
 
 #### groupAndPie
 
