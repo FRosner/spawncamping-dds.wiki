@@ -18,7 +18,10 @@ DDS comes with a lightweight web server that serves the results and charts to yo
 
 ### Starting the server
 
-The server can be started by calling the `start()` function in the Spark shell. You can also specify the interface and port the server should listen to with `start(interface: String, port: Int)`.
+The server can be started by calling the `start()` function in the Spark shell. You can also specify the interface and port the server should listen to. To start the server listening to 192.168.0.5:8081, execute the following command:
+```scala
+start("192.168.0.5", 8081)
+```
 
 ### Stopping the server
 
