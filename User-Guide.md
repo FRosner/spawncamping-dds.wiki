@@ -65,6 +65,14 @@ bars[N](labels: Seq[String], values: Seq[Seq[N]])(implicit num: Numeric[N])
 
 Prints a bar chart with multiple bars. The label `labels(x)` corresponds to the value sequence `values(x)`.
 
+#### pie
+
+```scala
+pie[K, V](keyValuePairs: Iterable[(K, V)])(implicit num: Numeric[V])
+```
+
+Prints a pie chart with one segment for each key-value pair in the input collection. The keys are assumed to be unique (e.g. values already reduced).
+
 ### Summary Statistics
 
 #### summarize
