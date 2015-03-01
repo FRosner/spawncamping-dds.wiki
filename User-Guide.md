@@ -84,6 +84,14 @@ Prints a table with the given row-wise data. The `head(x)` corresponds to each c
 
 ### RDD Functions
 
+#### show
+
+```scala
+def show[V](rdd: RDD[V], sampleSize: Int = 20)(implicit tag: TypeTag[V])
+```
+
+Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers) or composite ones (collections, case classes). The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
+
 #### summarize
 
 ```scala
