@@ -119,15 +119,15 @@ Shows some basic summary statistics for each of the given groups. It is assumed 
 #### groupAndPie
 
 ```scala
-groupAndPie(readyToGroup: RDD[(K, N)])(implicit num: Numeric[N])
+groupAndPie(readyToGroup: RDD[(K, N)])(reduceFunction: (N, N) => N)(implicit num: Numeric[N])
 ```
 
-Computes a pie chart vizualizing the sum of the numeric values per group. It is assumed that there are key-value pairs in each input row, where the key can be used for grouping. DDS will sum the values for each group.
+Computes a pie chart visualizing the numeric values per group. It is assumed that there are key-value pairs in each input row, where the key can be used for grouping. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
 
 #### pieGroups
 
 ```scala
-pieGroups(grouped: RDD[(K, Iterable[N])])(implicit num: Numeric[N])
+pieGroups(grouped: RDD[(K, Iterable[N])])(reduceFunction: (N, N) => N)(implicit num: Numeric[N])
 ```
 
-Computes a pie chart visualizing the sum of the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD.
+Computes a pie chart visualizing the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
