@@ -49,6 +49,22 @@ lines[N](labels: Seq[String], values: Seq[Seq[N]])(implicit num: Numeric[N])
 
 Prints a line chart with multiple lines. The label `labels(x)` corresponds to the value sequence `values(x)`.
 
+#### bar
+
+```scala
+bar[N](values: Seq[N])(implicit num: Numeric[N])
+```
+
+Prints a bar chart with the given values and a default label.
+
+#### bars
+
+```scala
+bars[N](labels: Seq[String], values: Seq[Seq[N]])(implicit num: Numeric[N])
+```
+
+Prints a bar chart with multiple bars. The label `labels(x)` corresponds to the value sequence `values(x)`.
+
 ### Summary Statistics
 
 #### summarize
