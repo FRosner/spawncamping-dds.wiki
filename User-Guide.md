@@ -2,7 +2,7 @@
 
 ## Importing DDS
 
-In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions. Depending on the Scala version your Spark is compiled in, select the correct jar. Assuming your Spark is built with 2.11, start your Spark shell with the following parameter:
+In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions. Depending on the Scala version your Spark is compiled in, select the correct jar. Assuming your Spark is built with 2.11, start your Spark shell with the following parameter and import the core functionality:
 
 ```sh
 spark-shell --driver-class-path spawncamping-dds-1.0.0-beta_2.11.2.jar
