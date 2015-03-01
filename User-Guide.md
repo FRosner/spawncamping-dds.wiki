@@ -5,7 +5,7 @@
 In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions.
 
 ```sh
-./bin/spark-shell --driver-class-path spawncamping-dds-1.0.0-alpha.jar
+./bin/spark-shell --driver-class-path spawncamping-dds-1.0.0-beta.jar
 ```
 
 ```scala
