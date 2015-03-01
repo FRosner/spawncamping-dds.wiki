@@ -73,6 +73,15 @@ pie[K, V](keyValuePairs: Iterable[(K, V)])(implicit num: Numeric[V])
 
 Prints a pie chart with one segment for each key-value pair in the input collection. The keys are assumed to be unique (e.g. values already reduced).
 
+
+#### table
+
+```scala
+table(head: Seq[String], rows: Seq[Seq[Any]])
+```
+
+Prints a table with the given row-wise data. The `head(x)` corresponds to each column, e.g. `rows(0)(x)`.
+
 ### Summary Statistics
 
 #### summarize
