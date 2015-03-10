@@ -29,7 +29,9 @@ The server can be stopped by calling the `stop()` function in the Spark shell.
 
 ## Available Functions
 
-To get a list of all available functions use the `help()` function. To get help for particular functions, you can pass the function name to `help(name: String)`. Besides the functions based on RDDs, DDS offers a bunch of generic plotting functions not related to Spark. They can be used to plot charts or display tables in the browser from any data source you have.
+To get a list of all available functions use the `help()` function. To get help for particular functions, you can pass the function name to `help(name: String)`.
+
+Besides the functions based on RDDs, DDS offers a bunch of generic plotting functions not related to Spark. They can be used to plot charts or display tables in the browser from any data source you have.
 
 ### Generic Plotting Functions
 
