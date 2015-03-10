@@ -1,11 +1,11 @@
-# User Guide for DDS 1.0.0-beta
+# User Guide for DDS 1.0.0
 
 ## Importing DDS
 
 In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions. Depending on the Scala version your Spark is compiled in, select the correct jar. Assuming your Spark is built with 2.11, start your Spark shell with the following parameter and import the core functionality:
 
 ```sh
-spark-shell --driver-class-path spawncamping-dds-1.0.0-beta_2.11.2.jar
+spark-shell --jars spawncamping-dds-1.0.0_2.11.2.jar
 ```
 
 ```scala
@@ -29,7 +29,7 @@ The server can be stopped by calling the `stop()` function in the Spark shell.
 
 ## Available Functions
 
-To get a list of all available functions use the `help()` function. Besides the functions based on RDDs, DDS offers a bunch of generic plotting functions not related to Spark. They can be used to plot charts or display tables in the browser from any data source you have.
+To get a list of all available functions use the `help()` function. To get help for particular functions, you can pass the function name to `help(name: String)`. Besides the functions based on RDDs, DDS offers a bunch of generic plotting functions not related to Spark. They can be used to plot charts or display tables in the browser from any data source you have.
 
 ### Generic Plotting Functions
 
