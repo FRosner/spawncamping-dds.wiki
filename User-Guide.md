@@ -75,6 +75,13 @@ pie[K, V](keyValuePairs: Iterable[(K, V)])(implicit num: Numeric[V])
 
 Prints a pie chart with one segment for each key-value pair in the input collection. The keys are assumed to be unique (e.g. values already reduced).
 
+#### show
+
+```scala
+show[V](sequence: Seq[V])(implicit tag: TypeTag[V])
+```
+
+Shows the given value sequence in a table. DDS can show sequences of simple values (e.g. strings, numbers) or composite ones (collections, case classes). The values of that sequence need to have a type tag, i.e. if they are custom classes they need to be defined top level.
 
 #### table
 
