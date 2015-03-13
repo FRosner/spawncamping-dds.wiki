@@ -140,3 +140,19 @@ pieGroups(grouped: RDD[(K, Iterable[N])])(reduceFunction: (N, N) => N)(implicit 
 ```
 
 Computes a pie chart visualizing the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
+
+## Interactive Visualizations
+
+DDS comes with a set of interactive visualizations at the front-end side. The following sections explains only the visualizations that are truly interactive, i.e. the user can modify it by clicking and pressing buttons. Simple visualizations like tables or line charts are not covered here.
+
+### Parallel Coordinates
+
+The [parallel coordinates plot](http://en.wikipedia.org/wiki/Parallel_coordinates) is a visualization technique to explore high dimensional data. Instead of drawing the axes orthogonal like in a 2D scatter plot, they are drawn in a parallel fashion. One row / data point corresponds to a polyline through all the axes. DDS currently supports two interactions with the parallel coordinates plot: _Axis reordering_ and _filtering_.
+
+#### Axis Reordering
+
+To reorder the axes, drag one axis on its label to a different position. This can be helpful to detect patterns (correlations, clusters) in the data.
+
+#### Filtering
+
+You can filter the values by selecting a range in one of the dimensions. Just click and span a filter region on an axis. DDS supports filters on multiple dimensions simultaneously. To change the filter just move it around or change the size. To delete a filter, just click on a different part of the axis that is not in range of the filter.
