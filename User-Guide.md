@@ -97,10 +97,10 @@ Prints the first lines of the given RDD in a table. The second (optional) argume
 #### summarize
 
 ```scala
-summarize(numbers: RDD[N])(implicit num: Numeric[N])
+summarize[N](values: RDD[N])(implicit num: Numeric[N] = null)
 ```
 
-Shows some basic summary statistics for the given numerical RDD.
+Shows some basic summary statistics for the given RDD. If the RDD has numeric values, _count_, _sum_, _min_, _max_, _mean_, _stdev_, and _variance_ are calculated. If the RDD has nominal values, DDS will calculate _mode_ and _cardinality_ for you.
 
 #### groupAndSummarize
 
