@@ -147,12 +147,12 @@ DDS comes with a set of interactive visualizations at the front-end side. The fo
 
 ### Parallel Coordinates
 
-The [parallel coordinates plot](http://en.wikipedia.org/wiki/Parallel_coordinates) is a visualization technique to explore high dimensional data. Instead of drawing the axes orthogonal like in a 2D scatter plot, they are drawn in a parallel fashion. One row / data point corresponds to a polyline through all the axes. DDS currently supports two interactions with the parallel coordinates plot: _Axis reordering_ and _filtering_.
+The [parallel coordinates plot](http://en.wikipedia.org/wiki/Parallel_coordinates) is a visualization technique to explore high dimensional data. Instead of drawing the axes orthogonal like in a 2D scatter plot, they are drawn in a parallel fashion. One row / data point corresponds to a polyline through all the axes. DDS currently supports two interactions with the parallel coordinates plot: _Axis reordering_ and _filtering_. DDS offers parallel coordinates for all tabular data.
 
 #### Axis Reordering
 
-To reorder the axes, drag one axis on its label to a different position. This can be helpful to detect patterns (correlations, clusters) in the data.
+To reorder the axes, drag one axis on its label to a different position. This can be helpful to detect patterns like correlations or clusters in the data.
 
 #### Filtering
 
-You can filter the values by selecting a range in one of the dimensions. Just click and span a filter region on an axis. DDS supports filters on multiple dimensions simultaneously. To change the filter just move it around or change the size. To delete a filter, just click on a different part of the axis that is not in range of the filter.
+You can filter the values by selecting a range in one of the dimensions. Just click and span a filter region on an axis. DDS supports filters on multiple dimensions simultaneously. To change the filter just move it around or change its size. To delete a filter, just click on a different part of the axis that is not in range of the filter.
