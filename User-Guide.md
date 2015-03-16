@@ -14,7 +14,9 @@ import de.frosner.dds.core.DDS._
 
 ## The Web UI
 
-DDS comes with a lightweight web server that serves the results and charts to your browser. It pushes JSON objects to the JavaScript front-end that will then display them using HTML, CSS and SVG. The server needs to be started once after the Spark shell has loaded. It can be used for the entire session. However, you can stop and restart it as often as you like.
+DDS comes with a lightweight web server that serves the results and charts to your browser. It pushes JSON objects to the JavaScript front-end that will then display them using HTML, CSS and SVG. The server needs to be started once after the Spark shell has loaded. It can be used for the entire session. However, you can stop and restart it as often as you like. 
+
+Note that a visualization is served only once. So currently only one browser window is able to consume the result (the one that asks quickest).
 
 ### Starting the server
 
