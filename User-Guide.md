@@ -157,7 +157,7 @@ histogram[N](values: RDD[N], numBuckets: Int = 10)(implicit num: Numeric[N])
 
 Prints a histogram visualizing the given numerical RDD. The second (optional) parameter specifies the number of evenly distributed buckets.
 
-#### histogram (fixed buckets)
+#### histogram (fixed bucket borders)
 
 ```scala
 histogram[N1, N2](values: RDD[N1], buckets: Seq[N2])
