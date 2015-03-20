@@ -133,6 +133,14 @@ def show[V](rdd: RDD[V], sampleSize: Int = 20)(implicit tag: TypeTag[V])
 
 Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers) or composite ones (collections, case classes). The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
 
+#### bar
+
+```scala
+bar[V](values: RDD[V])
+```
+
+Prints a bar chart visualizing the count of all distinct values in this RDD. It is recommended to execute it only on non-numeric value RDDs. Use the histogram function for numeric RDDs instead.
+
 #### summarize
 
 ```scala
@@ -144,7 +152,7 @@ Shows some basic summary statistics for the given RDD. If the RDD has numeric va
 #### groupAndSummarize
 
 ```scala
-groupAndSummarize(readyToGroup: RDD[(K, N)])(implicit num: Numeric[N])
+groupAndSummarize[K, N](readyToGroup: RDD[(K, N)])(implicit num: Numeric[N])
 ```
 
 Shows some basic summary statistics for each of the groups defined by the given key. It is assumed that there are key-value pairs in each input row, where the key can be used for grouping.
@@ -152,7 +160,7 @@ Shows some basic summary statistics for each of the groups defined by the given 
 #### summarizeGroups
 
 ```scala
-summarizeGroups(grouped: RDD[(K, Iterable[N])])(implicit num: Numeric[N])
+summarizeGroups[K, N](grouped: RDD[(K, Iterable[N])])(implicit num: Numeric[N])
 ```
 
 Shows some basic summary statistics for each of the given groups. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD.
@@ -160,7 +168,7 @@ Shows some basic summary statistics for each of the given groups. It is assumed 
 #### groupAndPie
 
 ```scala
-groupAndPie(readyToGroup: RDD[(K, N)])(reduceFunction: (N, N) => N)(implicit num: Numeric[N])
+groupAndPie[K, N](readyToGroup: RDD[(K, N)])(reduceFunction: (N, N) => N)(implicit num: Numeric[N])
 ```
 
 Computes a pie chart visualizing the numeric values per group. It is assumed that there are key-value pairs in each input row, where the key can be used for grouping. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
@@ -168,7 +176,7 @@ Computes a pie chart visualizing the numeric values per group. It is assumed tha
 #### pieGroups
 
 ```scala
-pieGroups(grouped: RDD[(K, Iterable[N])])(reduceFunction: (N, N) => N)(implicit num: Numeric[N])
+pieGroups[K, N](grouped: RDD[(K, Iterable[N])])(reduceFunction: (N, N) => N)(implicit num: Numeric[N])
 ```
 
 Computes a pie chart visualizing the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
