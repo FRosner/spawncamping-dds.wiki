@@ -69,13 +69,21 @@ bar[N](values: Seq[N], categories: Seq[String])(implicit num: Numeric[N])
 
 Prints a bar chart showing the given counts on a categorical axis with a default label. There must be as many categories as there are counts.
 
-#### bars
+#### bars (indexed)
 
 ```scala
 bars[N](labels: Seq[String], values: Seq[Seq[N]])(implicit num: Numeric[N])
 ```
 
-Prints a bar chart with multiple bars. The label `labels(x)` corresponds to the value sequence `values(x)`.
+Prints a bar chart with multiple bars on an indexed axis. The label `labels(x)` corresponds to the value sequence `values(x)`.
+
+#### bars (categorical)
+
+```scala
+bars[N](labels: Seq[String], values: Seq[Seq[N]], categories: Seq[String])(implicit num: Numeric[N])
+```
+
+Prints a bar chart with multiple bars on a categorical axis. The label `labels(x)` corresponds to the value sequence `values(x)`. There must be a category for each value.
 
 #### pie
 
