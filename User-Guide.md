@@ -53,11 +53,13 @@ lines[N](labels: Seq[String], values: Seq[Seq[N]])(implicit num: Numeric[N])
 
 Prints a line chart with multiple lines. The label `labels(x)` corresponds to the value sequence `values(x)`.
 
-#### bar
+#### bar (indexed)
 
 ```scala
 bar[N](values: Seq[N])(implicit num: Numeric[N])
 ```
+
+#### bar (categorical)
 
 Prints a bar chart showing the given counts on an indexed axis and a default label.
 
