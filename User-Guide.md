@@ -155,7 +155,16 @@ Prints a pie chart visualizing the count of all distinct values in this RDD. It 
 histogram[N](values: RDD[N], numBuckets: Int = 10)(implicit num: Numeric[N])
 ```
 
-Prints a histogram visualizing the given numerical RDD. The second (optional) parameter determines the number of evenly distributed buckets.
+Prints a histogram visualizing the given numerical RDD. The second (optional) parameter specifies the number of evenly distributed buckets.
+
+#### histogram (fixed buckets)
+
+```scala
+histogram[N1, N2](values: RDD[N1], buckets: Seq[N2])
+                 (implicit num1: Numeric[N1], num2: Numeric[N2])
+```
+
+Prints a histogram visualizing the given numerical RDD. The second parameter specifies the buckets to use. Example: To get two buckets, one from 0 to 5 and another one from 5 to 10, you can to pass `buckets = List(0,5,10)`.
 
 #### summarize
 
