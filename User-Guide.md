@@ -149,6 +149,14 @@ pie[V](values: RDD[V])
 
 Prints a pie chart visualizing the count of all distinct values in this RDD. It is recommended to execute it only on non-numeric value RDDs. Use the histogram function for numeric RDDs instead.
 
+#### histogram (fixed number of buckets)
+
+```scala
+histogram[N](values: RDD[N], numBuckets: Int = 10)(implicit num: Numeric[N])
+```
+
+Prints a histogram visualizing the given numerical RDD. The second (optional) parameter determines the number of evenly distributed buckets.
+
 #### summarize
 
 ```scala
