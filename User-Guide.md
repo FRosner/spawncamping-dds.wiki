@@ -93,6 +93,18 @@ pie[K, V](keyValuePairs: Iterable[(K, V)])(implicit num: Numeric[V])
 
 Prints a pie chart with one segment for each key-value pair in the input collection. The keys are assumed to be unique (e.g. values already reduced).
 
+#### histogram
+
+```scala
+histogram[N1, N2](bins: Seq[N1], frequencies: Seq[N2])(implicit num1: Numeric[N1], num2: Numeric[N2])
+```
+
+Plots a histogram chart visualizing the given bins and frequencies. The bins are defined by their borders. To specify _n_ bins, you need to pass _n+1_ borders and _n_ frequencies.
+
+Example:  
+- 5 people are between 0 and 18 years old, 10 people between 18 and 25
+- bins = [0, 18, 25], frequencies = [5, 10]
+
 #### show
 
 ```scala
