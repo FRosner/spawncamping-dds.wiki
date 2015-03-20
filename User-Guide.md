@@ -210,6 +210,12 @@ Computes a pie chart visualizing the numeric values per group. It is assumed tha
 
 DDS comes with a set of interactive visualizations at the front-end side. The following sections explains only the visualizations that are truly interactive, i.e. the user can modify it by clicking and pressing buttons. Simple visualizations like tables or line charts are not covered here.
 
+### Grid View
+
+Tabular data is displayed in an interactive grid. The table contents can be sorted by clicking on the column header of the attribute to sort by. Each element is assigned an ID which links the contents of the grid with the accompanying plot (e.g. parallel coordinates).
+
+If the table has many entries, it will be paginated. You can find the controls for pagination in the menu bar above the grid.
+
 ### Parallel Coordinates
 
 The [parallel coordinates plot](http://en.wikipedia.org/wiki/Parallel_coordinates) is a visualization technique to explore high dimensional data. Instead of drawing the axes orthogonally like in a 2D scatter plot, they are drawn in a parallel fashion. One row / data point corresponds to a polyline through all the axes. DDS currently supports two interactions with the parallel coordinates plot: _Axis reordering_ and _filtering_. DDS offers parallel coordinates for all tabular data.
