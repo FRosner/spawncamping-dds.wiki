@@ -59,9 +59,9 @@ Prints a line chart with multiple lines. The label `labels(x)` corresponds to th
 bar[N](values: Seq[N])(implicit num: Numeric[N])
 ```
 
-#### bar (categorical)
-
 Prints a bar chart showing the given counts on an indexed axis and a default label.
+
+#### bar (categorical)
 
 ```scala
 bar[N](values: Seq[N], categories: Seq[String])(implicit num: Numeric[N])
