@@ -93,6 +93,8 @@ table(head: Seq[String], rows: Seq[Seq[Any]])
 
 Prints a table with the given row-wise data. The `head(x)` corresponds to each column, e.g. `rows(0)(x)`.
 
+If the table contains optional values (represented by Scalas `Option[T]` monad), they will be treated as JavaScript `null` by the front-end and displayed as empty cells if they are missing.
+
 ### RDD Functions
 
 #### show
