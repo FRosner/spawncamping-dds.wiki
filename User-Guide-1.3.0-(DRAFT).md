@@ -123,6 +123,14 @@ Prints a table with the given row-wise data. The `head(x)` corresponds to each c
 
 If the table contains optional values (represented by Scala's `Option[T]` monad), they will be treated as JavaScript `null` by the front-end and displayed as empty cells if they are missing.
 
+#### graph
+
+```scala
+graph[ID, L](vertices: Seq[(ID, L)], edges: Iterable[(ID, ID)])
+```
+
+Displays a graph defined by the given vertices and edges. A vertex is represented as a pair of an identifier and a label. Edges are pairs of source and target vertex identifiers.
+
 ### RDD Functions
 
 #### show
