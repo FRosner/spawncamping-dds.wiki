@@ -135,13 +135,23 @@ Displays a graph defined by the given vertices and edges. A vertex is represente
 
 ### RDD Functions
 
-#### show
+#### show (RDD)
 
 ```scala
-def show[V](rdd: RDD[V], sampleSize: Int = 20)(implicit tag: TypeTag[V])
+show[V](rdd: RDD[V], sampleSize: Int = 20)(implicit tag: TypeTag[V])
 ```
 
 Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers) or composite ones (collections, case classes). The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
+
+#### show (GraphX)
+
+```scala
+show[VD, ED](graph: Graph[VD, ED], sampleSize: Int = 20)
+```
+
+Plots a sample of the given GraphX graph. DDS will sample the graph by taking a subset of the nodes and discarding any edges that do not have both source and target node as part of the subset.
+
+It is advised to choose small samples first because the graph layout algorithm and the SVG drawing can be quite slow for huge graphs.
 
 #### bar
 
