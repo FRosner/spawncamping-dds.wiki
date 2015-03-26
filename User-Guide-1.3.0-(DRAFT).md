@@ -129,7 +129,7 @@ If the table contains optional values (represented by Scala's `Option[T]` monad)
 graph[ID, L](vertices: Seq[(ID, L)], edges: Iterable[(ID, ID)])
 ```
 
-Displays a graph defined by the given vertices and edges. A vertex is represented as a pair of an identifier and a label. Edges are pairs of source and target vertex identifiers.
+Displays a graph defined by the given vertices and edges. A vertex is represented by a pair of an identifier and a label. Edges are pairs of source and target vertex identifiers.
 
 ### RDD Functions
 
