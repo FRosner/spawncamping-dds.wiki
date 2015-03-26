@@ -247,3 +247,7 @@ To reorder the axes, drag one axis on its label to a different position. This ca
 #### Filtering
 
 You can filter the values by selecting a range in one of the dimensions. Just click and span a filter region on an axis. DDS supports filters on multiple dimensions simultaneously. To change the filter just move it around or change its size. To delete a filter, just click on a different part of the axis that is not in range of the filter.
+
+## Logging
+
+DDS currently uses the Apache log4j logger which is also used by Spark. So you can configure the logging in the same way you configure logging in Spark.
