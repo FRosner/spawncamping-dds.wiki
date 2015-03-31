@@ -1,11 +1,11 @@
-# User Guide for DDS 1.2.0
+# User Guide for DDS 1.3.0
 
 ## Importing DDS
 
 In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions. Depending on the Scala version your Spark is compiled in, select the correct jar. Assuming your Spark is built with 2.10, start your Spark shell with the following parameter and import the core functionality:
 
 ```sh
-spark-shell --jars spawncamping-dds-1.2.0_2.10.4.jar
+spark-shell --jars spawncamping-dds-1.3.0_2.10.jar
 ```
 
 ```scala
@@ -17,6 +17,8 @@ import de.frosner.dds.core.DDS._
 DDS comes with a lightweight web server that serves the results and charts to your browser. It pushes JSON objects to the JavaScript front-end that will then display them using HTML, CSS and SVG. The server needs to be started once after the Spark shell has loaded. It can be used for the entire session. However, you can stop and restart it as often as you like. 
 
 Note that a visualization is served only once. So currently only one browser window is able to consume the result (the one that asks quickest). However, if you want the current visualization not to be refreshed, there is a small ![lock](https://cloud.githubusercontent.com/assets/3427394/6756688/d32a842e-cf2b-11e4-9c3c-7c4ca9fa5e6f.png) icon in the top right corner of the screen. Clicking this icon will prevent the front-end from talking to the back-end. This allows to have multiple visualizations open at once.
+
+You can change the visualization title in the top left corner to save it for later reference or show it to your colleagues.
 
 ### Starting the server
 
@@ -123,15 +125,33 @@ Prints a table with the given row-wise data. The `head(x)` corresponds to each c
 
 If the table contains optional values (represented by Scala's `Option[T]` monad), they will be treated as JavaScript `null` by the front-end and displayed as empty cells if they are missing.
 
-### RDD Functions
-
-#### show
+#### graph
 
 ```scala
-def show[V](rdd: RDD[V], sampleSize: Int = 20)(implicit tag: TypeTag[V])
+graph[ID, L](vertices: Seq[(ID, L)], edges: Iterable[(ID, ID)])
+```
+
+Displays a graph defined by the given vertices and edges. A vertex is represented by a pair of an identifier and a label. Edges are pairs of source and target vertex identifiers.
+
+### RDD Functions
+
+#### show (RDD)
+
+```scala
+show[V](rdd: RDD[V], sampleSize: Int = 20)(implicit tag: TypeTag[V])
 ```
 
 Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers) or composite ones (collections, case classes). The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
+
+#### show (GraphX)
+
+```scala
+show[VD, ED](graph: Graph[VD, ED], sampleSize: Int = 20)
+```
+
+Plots a sample of the given GraphX graph. DDS will sample the graph by taking a subset of the nodes and discarding any edges that do not have both source and target node as part of the subset.
+
+It is advised to choose small samples first because the graph layout algorithm and the SVG drawing can be quite slow for huge graphs.
 
 #### bar
 
@@ -227,3 +247,7 @@ To reorder the axes, drag one axis on its label to a different position. This ca
 #### Filtering
 
 You can filter the values by selecting a range in one of the dimensions. Just click and span a filter region on an axis. DDS supports filters on multiple dimensions simultaneously. To change the filter just move it around or change its size. To delete a filter, just click on a different part of the axis that is not in range of the filter.
+
+## Logging
+
+DDS currently uses the Apache log4j logger which is also used by Spark. So you can configure the logging in the same way you configure logging in Spark.
