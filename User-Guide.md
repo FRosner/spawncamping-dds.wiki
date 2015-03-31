@@ -138,7 +138,7 @@ Displays a graph defined by the given vertices and edges. A vertex is represente
 #### show (RDD)
 
 ```scala
-show[V](rdd: RDD[V], sampleSize: Int = 20)(implicit tag: TypeTag[V])
+show[V](rdd: RDD[V], sampleSize: Int = 100)(implicit tag: TypeTag[V])
 ```
 
 Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers) or composite ones (collections, case classes). The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
@@ -172,7 +172,7 @@ Prints a pie chart visualizing the count of all distinct values in this RDD. It 
 #### histogram (fixed number of buckets)
 
 ```scala
-histogram[N](values: RDD[N], numBuckets: Int = 10)(implicit num: Numeric[N])
+histogram[N](values: RDD[N], numBuckets: Int = 100)(implicit num: Numeric[N])
 ```
 
 Prints a histogram visualizing the given numerical RDD. The second (optional) parameter specifies the number of evenly distributed buckets.
