@@ -240,9 +240,11 @@ If the table has many entries, it will be paginated. You can find the controls f
 
 The [parallel coordinates plot](http://en.wikipedia.org/wiki/Parallel_coordinates) is a visualization technique to explore high dimensional data. Instead of drawing the axes orthogonally like in a 2D scatter plot, they are drawn in a parallel fashion. One row / data point corresponds to a polyline through all the axes. DDS currently supports two interactions with the parallel coordinates plot: _Axis reordering_ and _filtering_. DDS offers parallel coordinates for all tabular data.
 
-#### Axis Reordering
+#### Axis Transformations
 
 To reorder the axes, drag one axis on its label to a different position. This can be helpful to detect patterns like correlations or clusters in the data.
+
+To change the ordering of the values on the axis, double click on the axis label.
 
 #### Filtering
 
