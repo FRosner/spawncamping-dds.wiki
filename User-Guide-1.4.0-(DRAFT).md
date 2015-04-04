@@ -246,7 +246,7 @@ To reorder the axes, drag one axis on its label to a different position. This ca
 
 To change the ordering of the values on the axis, double click on the axis label.
 
-To hide / show the ticks labels, press the ![lock](https://cloud.githubusercontent.com/assets/3427394/6993918/d8e9fdd2-db05-11e4-8b4c-64bf1039043a.png) button in the top right corner.
+To hide / show the ticks labels, press the ![hide ticks](https://cloud.githubusercontent.com/assets/3427394/6993937/42be2378-db06-11e4-8828-3cdd96a1e6bf.png) button in the top right corner.
 
 #### Filtering
 
