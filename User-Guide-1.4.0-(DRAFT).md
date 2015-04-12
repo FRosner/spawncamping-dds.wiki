@@ -101,7 +101,7 @@ Prints a pie chart with one segment for each key-value pair in the input collect
 scatter[N1, N2](values: Seq[(N1, N2)])(implicit num1: Numeric[N1] = null, num2: Numeric[N2] = null)
 ```
 
-Prints a scatter plot of the given `(x, y)` sequence. If there is a conversion to a numeric value available for x or y, the corresponding axes will be numeric
+Prints a scatter plot of the given (x, y) sequence. X and Y axes can be either numeric or non-numeric.
 
 #### histogram
 
