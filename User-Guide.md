@@ -1,11 +1,11 @@
-# User Guide for DDS 1.3.0
+# User Guide for DDS 1.4.0
 
 ## Importing DDS
 
 In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions. Depending on the Scala version your Spark is compiled in, select the correct jar. Assuming your Spark is built with 2.10, start your Spark shell with the following parameter and import the core functionality:
 
 ```sh
-spark-shell --jars spawncamping-dds-1.3.0_2.10.jar
+spark-shell --jars spawncamping-dds-1.4.0_2.10.jar
 ```
 
 ```scala
@@ -94,6 +94,23 @@ pie[K, V](keyValuePairs: Iterable[(K, V)])(implicit num: Numeric[V])
 ```
 
 Prints a pie chart with one segment for each key-value pair in the input collection. The keys are assumed to be unique (e.g. values already reduced).
+
+#### scatter
+
+```scala
+scatter[N1, N2](values: Seq[(N1, N2)])(implicit num1: Numeric[N1] = null, num2: Numeric[N2] = null)
+```
+
+Prints a scatter plot of the given (x, y) sequence. X and Y axes can be either numeric or non-numeric.
+
+#### heatmap
+
+```scala
+heatmap[N](values: Seq[Seq[N]], rowNames: Seq[String] = null, colNames: Seq[String] = null)
+          (implicit num: Numeric[N])
+```
+
+Draws a heat map visualizing the given matrix. `values(i)(j)` corresponds to the element in the `i`th row and `j`th column of the matrix. If no row or column names are specified, they will be numbered.
 
 #### histogram
 
@@ -240,15 +257,21 @@ If the table has many entries, it will be paginated. You can find the controls f
 
 The [parallel coordinates plot](http://en.wikipedia.org/wiki/Parallel_coordinates) is a visualization technique to explore high dimensional data. Instead of drawing the axes orthogonally like in a 2D scatter plot, they are drawn in a parallel fashion. One row / data point corresponds to a polyline through all the axes. DDS currently supports two interactions with the parallel coordinates plot: _Axis reordering_ and _filtering_. DDS offers parallel coordinates for all tabular data.
 
-#### Axis Transformations
+#### Axis Manipulations
 
 To reorder the axes, drag one axis on its label to a different position. This can be helpful to detect patterns like correlations or clusters in the data.
 
 To change the ordering of the values on the axis, double click on the axis label.
 
+To hide / show the ticks labels, press the ![hide ticks](https://cloud.githubusercontent.com/assets/3427394/6993937/42be2378-db06-11e4-8828-3cdd96a1e6bf.png) button in the top right corner.
+
 #### Filtering
 
 You can filter the values by selecting a range in one of the dimensions. Just click and span a filter region on an axis. DDS supports filters on multiple dimensions simultaneously. To change the filter just move it around or change its size. To delete a filter, just click on a different part of the axis that is not in range of the filter.
+
+#### Color Coding
+
+You can dynamically color the polylines in the parallel coordinates plot based on one dimension. To select the dimension to use for color coding, just click on the small grey circle above the axis. If the attribute is numerical, a linear scale from orange to red will be used. Otherwise, a multi-color scale will be used that does not imply any ordering.
 
 ## Logging
 
