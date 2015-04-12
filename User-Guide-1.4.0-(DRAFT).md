@@ -103,6 +103,15 @@ scatter[N1, N2](values: Seq[(N1, N2)])(implicit num1: Numeric[N1] = null, num2: 
 
 Prints a scatter plot of the given (x, y) sequence. X and Y axes can be either numeric or non-numeric.
 
+#### heatmap
+
+```scala
+heatmap[N](values: Seq[Seq[N]], rowNames: Seq[String] = null, colNames: Seq[String] = null)
+          (implicit num: Numeric[N])
+```
+
+Draws a heat map visualizing the given matrix. `values(i)(j)` corresponds to the element in the `i`th row and `j`th column of the matrix. If no row or column names are specified, they will be numbered.
+
 #### histogram
 
 ```scala
