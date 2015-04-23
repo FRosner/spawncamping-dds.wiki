@@ -1,11 +1,11 @@
-# User Guide for DDS 1.4.0
+# User Guide for DDS 1.5.0
 
 ## Importing DDS
 
 In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions. Depending on the Scala version your Spark is compiled in, select the correct jar. Assuming your Spark is built with 2.10, start your Spark shell with the following parameter and import the core functionality:
 
 ```sh
-spark-shell --jars spawncamping-dds-1.4.0_2.10.jar
+spark-shell --jars spawncamping-dds-1.5.0_2.10.jar
 ```
 
 ```scala
@@ -37,7 +37,7 @@ To get a list of all available functions use the `help()` function. To get help 
 
 Besides the functions based on RDDs, DDS offers a bunch of generic plotting functions not related to Spark. They can be used to plot charts or display tables in the browser from any data source you have.
 
-### Generic Plotting Functions
+### Scala / Sequence Functions
 
 #### line
 
@@ -150,7 +150,7 @@ graph[ID, L](vertices: Seq[(ID, L)], edges: Iterable[(ID, ID)])
 
 Displays a graph defined by the given vertices and edges. A vertex is represented by a pair of an identifier and a label. Edges are pairs of source and target vertex identifiers.
 
-### RDD Functions
+### Spark / RDD Functions
 
 #### show (RDD)
 
@@ -158,15 +158,17 @@ Displays a graph defined by the given vertices and edges. A vertex is represente
 show[V](rdd: RDD[V], sampleSize: Int = 100)(implicit tag: TypeTag[V])
 ```
 
-Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers) or composite ones (collections, case classes). The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
+Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers) or composite ones (collections, case classes), as well as SchemaRDDs. The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
 
 #### show (GraphX)
 
 ```scala
-show[VD, ED](graph: Graph[VD, ED], sampleSize: Int = 20)
+show[VD, ED](graph: graphx.Graph[VD, ED],
+                    sampleSize: Int = 20,
+                    vertexFilter: (VertexId, VD) => Boolean = (id: VertexId, attr: VD) => true)
 ```
 
-Plots a sample of the given GraphX graph. DDS will sample the graph by taking a subset of the nodes and discarding any edges that do not have both source and target node as part of the subset.
+Plots a sample of the given GraphX graph. DDS will sample the graph by taking a subset of the nodes and discarding any edges that do not have both source and target node as part of the subset. You can also pass a function to filter vertices before the sampling is applied to have some control over the reduction.
 
 It is advised to choose small samples first because the graph layout algorithm and the SVG drawing can be quite slow for huge graphs.
 
@@ -243,6 +245,14 @@ pieGroups[K, N](grouped: RDD[(K, Iterable[N])])(reduceFunction: (N, N) => N)(imp
 
 Computes a pie chart visualizing the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
 
+#### correlation
+
+```scala
+correlation(rdd: SchemaRDD)
+```
+
+Computes and shows the Pearson correlation matrix of all numerical columns in the given table. As there is no strategy implemented on how to deal with null values, columns must not be nullable to be used for the computation.
+
 ## Interactive Visualizations
 
 DDS comes with a set of interactive visualizations at the front-end side. The following sections explains only the visualizations that are truly interactive, i.e. the user can modify it by clicking and pressing buttons. Simple visualizations like tables or line charts are not covered here.
@@ -272,6 +282,10 @@ You can filter the values by selecting a range in one of the dimensions. Just cl
 #### Color Coding
 
 You can dynamically color the polylines in the parallel coordinates plot based on one dimension. To select the dimension to use for color coding, just click on the small grey circle above the axis. If the attribute is numerical, a linear scale from orange to red will be used. Otherwise, a multi-color scale will be used that does not imply any ordering.
+
+### Scatter Plots
+
+When visualizing data in a scatter plot, you can choose whether to apply some random noise (jitter) on non-numerical axes. Toggle jitter by clicking on the ![enable jitter](https://cloud.githubusercontent.com/assets/3427394/7297282/c243e842-e9c7-11e4-81c5-be1e53bb3733.png) / ![disable jitter](https://cloud.githubusercontent.com/assets/3427394/7297294/e6e34468-e9c7-11e4-9f8b-ac15e6c14e88.png) button in the top right corner.
 
 ## Logging
 
