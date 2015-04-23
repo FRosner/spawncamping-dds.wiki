@@ -37,7 +37,7 @@ To get a list of all available functions use the `help()` function. To get help 
 
 Besides the functions based on RDDs, DDS offers a bunch of generic plotting functions not related to Spark. They can be used to plot charts or display tables in the browser from any data source you have.
 
-### Generic Plotting Functions
+### Scala / Sequence Functions
 
 #### line
 
@@ -150,7 +150,7 @@ graph[ID, L](vertices: Seq[(ID, L)], edges: Iterable[(ID, ID)])
 
 Displays a graph defined by the given vertices and edges. A vertex is represented by a pair of an identifier and a label. Edges are pairs of source and target vertex identifiers.
 
-### RDD Functions
+### Spark / RDD Functions
 
 #### show (RDD)
 
