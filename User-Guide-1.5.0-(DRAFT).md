@@ -245,6 +245,14 @@ pieGroups[K, N](grouped: RDD[(K, Iterable[N])])(reduceFunction: (N, N) => N)(imp
 
 Computes a pie chart visualizing the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
 
+#### correlation
+
+```scala
+correlation(rdd: SchemaRDD)
+```
+
+Computes and shows the Pearson correlation matrix of all numerical columns in the given table. As there is no strategy implemented on how to deal with null values, columns must not be nullable to be used for the computation.
+
 ## Interactive Visualizations
 
 DDS comes with a set of interactive visualizations at the front-end side. The following sections explains only the visualizations that are truly interactive, i.e. the user can modify it by clicking and pressing buttons. Simple visualizations like tables or line charts are not covered here.
