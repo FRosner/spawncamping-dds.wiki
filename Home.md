@@ -4,6 +4,7 @@
 
 ## Older Releases
 
+[Data-Driven Spark Version 1.4.0](User-Guide-1.4.0)  
 [Data-Driven Spark Version 1.3.0](User-Guide-1.3.0)  
 [Data-Driven Spark Version 1.2.0](User-Guide-1.2.0)  
 [Data-Driven Spark Version 1.1.0](User-Guide-1.1.0)  
