@@ -163,10 +163,12 @@ Prints the first lines of the given RDD in a table. The second (optional) argume
 #### show (GraphX)
 
 ```scala
-show[VD, ED](graph: Graph[VD, ED], sampleSize: Int = 20)
+show[VD, ED](graph: graphx.Graph[VD, ED],
+                    sampleSize: Int = 20,
+                    vertexFilter: (VertexId, VD) => Boolean = (id: VertexId, attr: VD) => true)
 ```
 
-Plots a sample of the given GraphX graph. DDS will sample the graph by taking a subset of the nodes and discarding any edges that do not have both source and target node as part of the subset.
+Plots a sample of the given GraphX graph. DDS will sample the graph by taking a subset of the nodes and discarding any edges that do not have both source and target node as part of the subset. You can also pass a function to filter vertices before the sampling is applied to have some control over the reduction.
 
 It is advised to choose small samples first because the graph layout algorithm and the SVG drawing can be quite slow for huge graphs.
 
