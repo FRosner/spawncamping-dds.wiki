@@ -158,7 +158,7 @@ Displays a graph defined by the given vertices and edges. A vertex is represente
 show[V](rdd: RDD[V], sampleSize: Int = 100)(implicit tag: TypeTag[V])
 ```
 
-Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers), composite ones (collections, case classes) or SchemaRDDs. The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
+Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers) or composite ones (collections, case classes), as well as SchemaRDDs. The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
 
 #### show (GraphX)
 
