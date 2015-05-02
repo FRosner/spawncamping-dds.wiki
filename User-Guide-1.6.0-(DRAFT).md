@@ -329,6 +329,10 @@ You can dynamically color the polylines in the parallel coordinates plot based o
 
 When visualizing data in a scatter plot, you can choose whether to apply some random noise (jitter) on non-numerical axes. Toggle jitter by clicking on the ![enable jitter](https://cloud.githubusercontent.com/assets/3427394/7297282/c243e842-e9c7-11e4-81c5-be1e53bb3733.png) / ![disable jitter](https://cloud.githubusercontent.com/assets/3427394/7297294/e6e34468-e9c7-11e4-9f8b-ac15e6c14e88.png) button in the top right corner.
 
+### Graph Drawing
+
+When displaying a graph in DDS, you can choose to hide / show edge and vertex labels. Toggle the visibility of them using the navigations buttons in the top right corner.
+
 ## Logging
 
 DDS currently uses the Apache log4j logger which is also used by Spark. So you can configure the logging in the same way you configure logging in Spark.
