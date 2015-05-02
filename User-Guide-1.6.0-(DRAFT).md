@@ -150,7 +150,7 @@ graph[ID, L](vertices: Seq[(ID, L)], edges: Iterable[(ID, ID)])
 
 Displays a graph defined by the given vertices and edges. A vertex is represented by a pair of an identifier and a label. Edges are pairs of source and target vertex identifiers.
 
-### Spark / RDD Functions
+### Spark Core / RDD Functions
 
 #### show (RDD)
 
@@ -159,18 +159,6 @@ show[V](rdd: RDD[V], sampleSize: Int = 100)(implicit tag: TypeTag[V])
 ```
 
 Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers) or composite ones (collections, case classes), as well as SchemaRDDs. The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
-
-#### show (GraphX)
-
-```scala
-show[VD, ED](graph: graphx.Graph[VD, ED],
-                    sampleSize: Int = 20,
-                    vertexFilter: (VertexId, VD) => Boolean = (id: VertexId, attr: VD) => true)
-```
-
-Plots a sample of the given GraphX graph. DDS will sample the graph by taking a subset of the nodes and discarding any edges that do not have both source and target node as part of the subset. You can also pass a function to filter vertices before the sampling is applied to have some control over the reduction.
-
-It is advised to choose small samples first because the graph layout algorithm and the SVG drawing can be quite slow for huge graphs.
 
 #### bar
 
@@ -252,6 +240,32 @@ correlation(rdd: SchemaRDD)
 ```
 
 Computes and shows the Pearson correlation matrix of all numerical columns in the given table. As there is no strategy implemented on how to deal with null values, columns must not be nullable to be used for the computation.
+
+### GraphX Functions
+
+#### showVertexSample
+
+```scala
+showVertexSample[VD, ED](graph: Graph[VD, ED],
+                         sampleSize: Int = 20,
+                         vertexFilter: (VertexId, VD) => Boolean = (id: VertexId, attr: VD) => true)
+```
+
+Plots a sample of the given GraphX graph based on the vertex set. DDS will sample the graph by taking a subset of the vertices and discarding any edges that do not have both source and target node as part of the subset. You can also pass a function to filter vertices before the sampling is applied to have some control over the reduction.
+
+It is advised to choose small samples first because the graph layout algorithm and the SVG drawing can be quite slow for huge graphs.
+
+#### showEdgeSample
+
+```scala
+showEdgeSample[VD, ED](graph: Graph[VD, ED],
+                       sampleSize: Int = 20,
+                       edgeFilter: (Edge[ED]) => Boolean = (edge: Edge[ED]) => true)
+```
+
+Plots a sample of the given GraphX graph based on the edge set. DDS will sample the graph by taking a subset of the edges and discarding any vertices that do not appear as either source or target in the subset. You can also pass a function to filter edges before the sampling is applied to have some control over the reduction.
+
+It is advised to choose small samples first because the graph layout algorithm and the SVG drawing can be quite slow for huge graphs.
 
 ### Example Data Sets
 
