@@ -257,9 +257,9 @@ Computes and shows the Pearson correlation matrix of all numerical columns in th
 
 To quickly get started with Spark and DDS, you can load one of the available example data sets either as an RDD of case classes or an RDD with a schema.
 
-#### golf
+To access a data set you need to pass your Spark context (`sc`). If you want to apply a schema, you also need to pass a SQL context (`sql`). You may also provide them as implicits.
 
-To access the golf data set you need to pass your Spark context (`sc`). If you want to apply a schema, you also need to pass a SQL context (`sql`). You may also provide them as implicits.
+#### golf
 
 ```scala
 // RDD of case classes
