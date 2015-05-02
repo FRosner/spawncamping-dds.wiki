@@ -148,10 +148,10 @@ If the table contains optional values (represented by Scala's `Option[T]` monad)
 #### graph
 
 ```scala
-graph[ID, L](vertices: Seq[(ID, L)], edges: Iterable[(ID, ID)])
+graph[ID, VL, EL](vertices: Seq[(ID, VL)], edges: Iterable[(ID, ID, EL)])
 ```
 
-Displays a graph defined by the given vertices and edges. A vertex is represented by a pair of an identifier and a label. Edges are pairs of source and target vertex identifiers.
+Displays a graph defined by the given vertices and edges. A vertex is represented by a pair of an identifier and a label. Edges are pairs of source and target vertex identifiers. You can specify a vertex label (`VL`) as well as an edge label (`EL`) for each vertex and edge, respectively.
 
 ### Spark Core / RDD Functions
 
