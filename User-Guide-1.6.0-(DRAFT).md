@@ -82,7 +82,8 @@ Prints a bar chart with multiple bars on an indexed axis. The label `labels(x)` 
 #### bars (categorical)
 
 ```scala
-bars[N](labels: Seq[String], values: Seq[Seq[N]], categories: Seq[String])(implicit num: Numeric[N])
+bars[N](labels: Seq[String], values: Seq[Seq[N]], categories: Seq[String])
+       (implicit num: Numeric[N])
 ```
 
 Prints a bar chart with multiple bars on a categorical axis. The label `labels(x)` corresponds to the value sequence `values(x)`. There must be a category for each value.
@@ -98,7 +99,8 @@ Prints a pie chart with one segment for each key-value pair in the input collect
 #### scatter
 
 ```scala
-scatter[N1, N2](values: Seq[(N1, N2)])(implicit num1: Numeric[N1] = null, num2: Numeric[N2] = null)
+scatter[N1, N2](values: Seq[(N1, N2)])
+               (implicit num1: Numeric[N1] = null, num2: Numeric[N2] = null)
 ```
 
 Prints a scatter plot of the given (x, y) sequence. X and Y axes can be either numeric or non-numeric.
@@ -106,8 +108,8 @@ Prints a scatter plot of the given (x, y) sequence. X and Y axes can be either n
 #### heatmap
 
 ```scala
-heatmap[N](values: Seq[Seq[N]], rowNames: Seq[String] = null, colNames: Seq[String] = null)
-          (implicit num: Numeric[N])
+heatmap[N](values: Seq[Seq[N]], rowNames: Seq[String] = null, 
+           colNames: Seq[String] = null)(implicit num: Numeric[N])
 ```
 
 Draws a heat map visualizing the given matrix. `values(i)(j)` corresponds to the element in the `i`th row and `j`th column of the matrix. If no row or column names are specified, they will be numbered.
@@ -115,7 +117,8 @@ Draws a heat map visualizing the given matrix. `values(i)(j)` corresponds to the
 #### histogram
 
 ```scala
-histogram[N1, N2](bins: Seq[N1], frequencies: Seq[N2])(implicit num1: Numeric[N1], num2: Numeric[N2])
+histogram[N1, N2](bins: Seq[N1], frequencies: Seq[N2])
+                 (implicit num1: Numeric[N1], num2: Numeric[N2])
 ```
 
 Plots a histogram chart visualizing the given bins and frequencies. The bins are defined by their borders. To specify _n_ bins, you need to pass _n+1_ borders and _n_ frequencies.
@@ -212,7 +215,8 @@ Shows some basic summary statistics for each of the groups defined by the given 
 #### summarizeGroups
 
 ```scala
-summarizeGroups[K, N](grouped: RDD[(K, Iterable[N])])(implicit num: Numeric[N])
+summarizeGroups[K, N](grouped: RDD[(K, Iterable[N])])
+                     (implicit num: Numeric[N])
 ```
 
 Shows some basic summary statistics for each of the given groups. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD.
@@ -220,7 +224,9 @@ Shows some basic summary statistics for each of the given groups. It is assumed 
 #### groupAndPie
 
 ```scala
-groupAndPie[K, N](readyToGroup: RDD[(K, N)])(reduceFunction: (N, N) => N)(implicit num: Numeric[N])
+groupAndPie[K, N](readyToGroup: RDD[(K, N)])
+                 (reduceFunction: (N, N) => N)
+                 (implicit num: Numeric[N])
 ```
 
 Computes a pie chart visualizing the numeric values per group. It is assumed that there are key-value pairs in each input row, where the key can be used for grouping. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
@@ -228,7 +234,9 @@ Computes a pie chart visualizing the numeric values per group. It is assumed tha
 #### pieGroups
 
 ```scala
-pieGroups[K, N](grouped: RDD[(K, Iterable[N])])(reduceFunction: (N, N) => N)(implicit num: Numeric[N])
+pieGroups[K, N](grouped: RDD[(K, Iterable[N])])
+               (reduceFunction: (N, N) => N)
+               (implicit num: Numeric[N])
 ```
 
 Computes a pie chart visualizing the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
@@ -248,7 +256,8 @@ Computes and shows the Pearson correlation matrix of all numerical columns in th
 ```scala
 showVertexSample[VD, ED](graph: Graph[VD, ED],
                          sampleSize: Int = 20,
-                         vertexFilter: (VertexId, VD) => Boolean = (id: VertexId, attr: VD) => true)
+                         vertexFilter: (VertexId, VD) => Boolean =
+                           (id: VertexId, attr: VD) => true)
 ```
 
 Plots a sample of the given GraphX graph based on the vertex set. DDS will sample the graph by taking a subset of the vertices and discarding any edges that do not have both source and target node as part of the subset. You can also pass a function to filter vertices before the sampling is applied to have some control over the reduction.
@@ -260,7 +269,8 @@ It is advised to choose small samples first because the graph layout algorithm a
 ```scala
 showEdgeSample[VD, ED](graph: Graph[VD, ED],
                        sampleSize: Int = 20,
-                       edgeFilter: (Edge[ED]) => Boolean = (edge: Edge[ED]) => true)
+                       edgeFilter: (Edge[ED]) => Boolean = 
+                         (edge: Edge[ED]) => true)
 ```
 
 Plots a sample of the given GraphX graph based on the edge set. DDS will sample the graph by taking a subset of the edges and discarding any vertices that do not appear as either source or target in the subset. You can also pass a function to filter edges before the sampling is applied to have some control over the reduction.
