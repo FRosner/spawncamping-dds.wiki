@@ -249,6 +249,15 @@ correlation(rdd: SchemaRDD)
 
 Computes and shows the Pearson correlation matrix of all numerical columns in the given table. As there is no strategy implemented on how to deal with null values, columns must not be nullable to be used for the computation.
 
+#### median
+
+```scala
+median[N: ClassTag](values: RDD[N])
+                   (implicit num: Numeric[N] = null)
+```
+
+Calculates the median of a given numeric data set. Note that this operation can be computationally expensive, as it requires a distributed sort and lookup.
+
 ### GraphX Functions
 
 #### showVertexSample
