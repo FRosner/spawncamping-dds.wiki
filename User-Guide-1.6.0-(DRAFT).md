@@ -253,6 +253,24 @@ correlation(rdd: SchemaRDD)
 
 Computes and shows the Pearson correlation matrix of all numerical columns in the given table. As there is no strategy implemented on how to deal with null values, columns must not be nullable to be used for the computation.
 
+### Example Data Sets
+
+To quickly get started with Spark and DDS, you can load one of the available example data sets either as an RDD of case classes or an RDD with a schema.
+
+#### golf
+
+To access the golf data set you need to pass your Spark context (`sc`). If you want to apply a schema, you also need to pass a SQL context (`sql`). You may also provide them as implicits.
+
+```scala
+// RDD of case classes
+val golf = de.frosner.dds.datasets.golf(sc)
+```
+
+```scala
+// RDD of Rows having a schema
+val golf = de.frosner.dds.datasets.golf(sc, sql)
+```
+
 ## Interactive Visualizations
 
 DDS comes with a set of interactive visualizations at the front-end side. The following sections explains only the visualizations that are truly interactive, i.e. the user can modify it by clicking and pressing buttons. Simple visualizations like tables or line charts are not covered here.
