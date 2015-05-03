@@ -1,11 +1,11 @@
-# User Guide for DDS 1.5.0
+# User Guide for DDS 1.6.0
 
 ## Importing DDS
 
 In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions. Depending on the Scala version your Spark is compiled in, select the correct jar. Assuming your Spark is built with 2.10, start your Spark shell with the following parameter and import the core functionality:
 
 ```sh
-spark-shell --jars spawncamping-dds-1.5.0_2.10.jar
+spark-shell --jars spawncamping-dds-1.6.0_2.10.jar
 ```
 
 ```scala
@@ -82,7 +82,8 @@ Prints a bar chart with multiple bars on an indexed axis. The label `labels(x)` 
 #### bars (categorical)
 
 ```scala
-bars[N](labels: Seq[String], values: Seq[Seq[N]], categories: Seq[String])(implicit num: Numeric[N])
+bars[N](labels: Seq[String], values: Seq[Seq[N]], categories: Seq[String])
+       (implicit num: Numeric[N])
 ```
 
 Prints a bar chart with multiple bars on a categorical axis. The label `labels(x)` corresponds to the value sequence `values(x)`. There must be a category for each value.
@@ -98,7 +99,8 @@ Prints a pie chart with one segment for each key-value pair in the input collect
 #### scatter
 
 ```scala
-scatter[N1, N2](values: Seq[(N1, N2)])(implicit num1: Numeric[N1] = null, num2: Numeric[N2] = null)
+scatter[N1, N2](values: Seq[(N1, N2)])
+               (implicit num1: Numeric[N1] = null, num2: Numeric[N2] = null)
 ```
 
 Prints a scatter plot of the given (x, y) sequence. X and Y axes can be either numeric or non-numeric.
@@ -106,8 +108,8 @@ Prints a scatter plot of the given (x, y) sequence. X and Y axes can be either n
 #### heatmap
 
 ```scala
-heatmap[N](values: Seq[Seq[N]], rowNames: Seq[String] = null, colNames: Seq[String] = null)
-          (implicit num: Numeric[N])
+heatmap[N](values: Seq[Seq[N]], rowNames: Seq[String] = null, 
+           colNames: Seq[String] = null)(implicit num: Numeric[N])
 ```
 
 Draws a heat map visualizing the given matrix. `values(i)(j)` corresponds to the element in the `i`th row and `j`th column of the matrix. If no row or column names are specified, they will be numbered.
@@ -115,7 +117,8 @@ Draws a heat map visualizing the given matrix. `values(i)(j)` corresponds to the
 #### histogram
 
 ```scala
-histogram[N1, N2](bins: Seq[N1], frequencies: Seq[N2])(implicit num1: Numeric[N1], num2: Numeric[N2])
+histogram[N1, N2](bins: Seq[N1], frequencies: Seq[N2])
+                 (implicit num1: Numeric[N1], num2: Numeric[N2])
 ```
 
 Plots a histogram chart visualizing the given bins and frequencies. The bins are defined by their borders. To specify _n_ bins, you need to pass _n+1_ borders and _n_ frequencies.
@@ -145,12 +148,12 @@ If the table contains optional values (represented by Scala's `Option[T]` monad)
 #### graph
 
 ```scala
-graph[ID, L](vertices: Seq[(ID, L)], edges: Iterable[(ID, ID)])
+graph[ID, VL, EL](vertices: Seq[(ID, VL)], edges: Iterable[(ID, ID, EL)])
 ```
 
-Displays a graph defined by the given vertices and edges. A vertex is represented by a pair of an identifier and a label. Edges are pairs of source and target vertex identifiers.
+Displays a graph defined by the given vertices and edges. A vertex is represented by a pair of an identifier and a label. Edges are pairs of source and target vertex identifiers. You can specify a vertex label (`VL`) as well as an edge label (`EL`) for each vertex and edge, respectively.
 
-### Spark / RDD Functions
+### Spark Core / RDD Functions
 
 #### show (RDD)
 
@@ -160,17 +163,7 @@ show[V](rdd: RDD[V], sampleSize: Int = 100)(implicit tag: TypeTag[V])
 
 Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers) or composite ones (collections, case classes), as well as SchemaRDDs. The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
 
-#### show (GraphX)
-
-```scala
-show[VD, ED](graph: graphx.Graph[VD, ED],
-                    sampleSize: Int = 20,
-                    vertexFilter: (VertexId, VD) => Boolean = (id: VertexId, attr: VD) => true)
-```
-
-Plots a sample of the given GraphX graph. DDS will sample the graph by taking a subset of the nodes and discarding any edges that do not have both source and target node as part of the subset. You can also pass a function to filter vertices before the sampling is applied to have some control over the reduction.
-
-It is advised to choose small samples first because the graph layout algorithm and the SVG drawing can be quite slow for huge graphs.
+If the RDD has a schema associated with the columns, DDS will display the column type and the nullable flag in the column header. A nullable age column would show `Age [Double*]`, while an id column might be `ID [String]`, because it is not nullable.
 
 #### bar
 
@@ -224,7 +217,8 @@ Shows some basic summary statistics for each of the groups defined by the given 
 #### summarizeGroups
 
 ```scala
-summarizeGroups[K, N](grouped: RDD[(K, Iterable[N])])(implicit num: Numeric[N])
+summarizeGroups[K, N](grouped: RDD[(K, Iterable[N])])
+                     (implicit num: Numeric[N])
 ```
 
 Shows some basic summary statistics for each of the given groups. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD.
@@ -232,7 +226,9 @@ Shows some basic summary statistics for each of the given groups. It is assumed 
 #### groupAndPie
 
 ```scala
-groupAndPie[K, N](readyToGroup: RDD[(K, N)])(reduceFunction: (N, N) => N)(implicit num: Numeric[N])
+groupAndPie[K, N](readyToGroup: RDD[(K, N)])
+                 (reduceFunction: (N, N) => N)
+                 (implicit num: Numeric[N])
 ```
 
 Computes a pie chart visualizing the numeric values per group. It is assumed that there are key-value pairs in each input row, where the key can be used for grouping. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
@@ -240,7 +236,9 @@ Computes a pie chart visualizing the numeric values per group. It is assumed tha
 #### pieGroups
 
 ```scala
-pieGroups[K, N](grouped: RDD[(K, Iterable[N])])(reduceFunction: (N, N) => N)(implicit num: Numeric[N])
+pieGroups[K, N](grouped: RDD[(K, Iterable[N])])
+               (reduceFunction: (N, N) => N)
+               (implicit num: Numeric[N])
 ```
 
 Computes a pie chart visualizing the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
@@ -252,6 +250,61 @@ correlation(rdd: SchemaRDD)
 ```
 
 Computes and shows the Pearson correlation matrix of all numerical columns in the given table. As there is no strategy implemented on how to deal with null values, columns must not be nullable to be used for the computation.
+
+#### median
+
+```scala
+median[N: ClassTag](values: RDD[N])
+                   (implicit num: Numeric[N] = null)
+```
+
+Calculates the median of a given numeric data set. Note that this operation can be computationally expensive, as it requires a distributed sort and lookup.
+
+### GraphX Functions
+
+#### showVertexSample
+
+```scala
+showVertexSample[VD, ED](graph: Graph[VD, ED],
+                         sampleSize: Int = 20,
+                         vertexFilter: (VertexId, VD) => Boolean =
+                           (id: VertexId, attr: VD) => true)
+```
+
+Plots a sample of the given GraphX graph based on the vertex set. DDS will sample the graph by taking a subset of the vertices and discarding any edges that do not have both source and target node as part of the subset. You can also pass a function to filter vertices before the sampling is applied to have some control over the reduction.
+
+It is advised to choose small samples first because the graph layout algorithm and the SVG drawing can be quite slow for huge graphs.
+
+#### showEdgeSample
+
+```scala
+showEdgeSample[VD, ED](graph: Graph[VD, ED],
+                       sampleSize: Int = 20,
+                       edgeFilter: (Edge[ED]) => Boolean = 
+                         (edge: Edge[ED]) => true)
+```
+
+Plots a sample of the given GraphX graph based on the edge set. DDS will sample the graph by taking a subset of the edges and discarding any vertices that do not appear as either source or target in the subset. You can also pass a function to filter edges before the sampling is applied to have some control over the reduction.
+
+It is advised to choose small samples first because the graph layout algorithm and the SVG drawing can be quite slow for huge graphs.
+
+### Example Data Sets
+
+To quickly get started with Spark and DDS, you can load one of the available example data sets either as an RDD of case classes or an RDD with a schema.
+
+To access a data set you need to pass your Spark context (`sc`). If you want to apply a schema, you also need to pass a SQL context (`sql`). You may also provide them as implicits.
+
+#### golf
+
+```scala
+// RDD of case classes
+val golf = de.frosner.dds.datasets.golf(sc)
+```
+
+```scala
+// RDD of Rows having a schema
+val golf = de.frosner.dds.datasets.golf(sc, sql)
+```
 
 ## Interactive Visualizations
 
@@ -286,6 +339,10 @@ You can dynamically color the polylines in the parallel coordinates plot based o
 ### Scatter Plots
 
 When visualizing data in a scatter plot, you can choose whether to apply some random noise (jitter) on non-numerical axes. Toggle jitter by clicking on the ![enable jitter](https://cloud.githubusercontent.com/assets/3427394/7297282/c243e842-e9c7-11e4-81c5-be1e53bb3733.png) / ![disable jitter](https://cloud.githubusercontent.com/assets/3427394/7297294/e6e34468-e9c7-11e4-9f8b-ac15e6c14e88.png) button in the top right corner.
+
+### Graph Drawing
+
+When displaying a graph in DDS, you can choose to hide / show edge and vertex labels. Toggle the visibility of them using the navigations buttons in the top right corner.
 
 ## Logging
 
