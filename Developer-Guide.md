@@ -26,7 +26,7 @@ You do not have to use the stuff mentioned there but then things might not be as
 
 ## Adding DDS Visualizations
 
-In order to add visualizations to DDS, you have to do three major steps:
+In order to add new visualizations to DDS, you have to do three major steps:
 
 1. Provide a custom implementation of a `Servable` that stores the data to visualize _[Scala]_
 2. Write one or multiple DDS core functions that send your `Servable` to the web server _[Scala]_
