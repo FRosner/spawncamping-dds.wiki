@@ -33,3 +33,7 @@ In order to add new visualizations to DDS, you have to do three major steps:
 3. Tell `main.js` how to draw that servable _[JavaScript]_
  1. Extend `Visualization` prototype and implement the draw and clean-up methods
  2. Populate your custom visualization object inside `main.js` with the transmitted data from the servable
+
+### Extending the Servable Trait
+
+A `Servable` is basically any object that can be serialized into a JavaScript object. This will be done automatically for you, so you just have to provide two things: (1) a servable type string and (2) a 
