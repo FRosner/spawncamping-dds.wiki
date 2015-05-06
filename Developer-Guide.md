@@ -24,7 +24,7 @@ You do not have to use the stuff mentioned there but then things might not be as
 6. React to the reviewer comments and go back to 3. if needed
 7. Wait for the branch to be merged
 
-## Adding DDS Visualizations (back end + front end)
+## Adding DDS Visualizations
 
 In order to add visualizations to DDS, you have to do three major steps:
 
