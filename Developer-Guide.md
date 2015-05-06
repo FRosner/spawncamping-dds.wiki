@@ -10,4 +10,4 @@ The following list contains recommendations for a convenient DDS development env
 - SBT
 - Intellij + Scala plugin
 - Chrome (especially the developer tools)
-- Python + PIP (in case you want to automatically format your JavaScript code)
+- Python + jsbeautifier (in case you want to automatically format your JavaScript code)
