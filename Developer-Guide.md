@@ -12,7 +12,7 @@ The following list contains recommendations for a convenient DDS development env
 - Chrome (especially the developer tools)  
 - Python + jsbeautifier (in case you want to automatically format your JavaScript code)
 
-You do not have to use the stuff mentioned there but then things might not be as smooth as they could be :suspect:
+You do not have to use the stuff mentioned there but then things might not be as smooth as they could be :suspect:.
 
 ## Development Cycle
 
