@@ -28,8 +28,8 @@ You do not have to use the stuff mentioned there but then things might not be as
 
 In order to add visualizations to DDS, you have to do three major steps:
 
-1. Provide a custom implementation of a `Servable` that stores the data to visualize
-2. Write one or multiple DDS core functions that send your `Servable` to the web server
-3. Tell `main.js` how to draw that servable
+1. Provide a custom implementation of a `Servable` that stores the data to visualize _[Scala]_
+2. Write one or multiple DDS core functions that send your `Servable` to the web server _[Scala]_
+3. Tell `main.js` how to draw that servable _[JavaScript]_
  1. Extend `Visualization` prototype and implement the draw and clean-up methods
  2. Populate your custom visualization object inside `main.js` with the transmitted data from the servable
