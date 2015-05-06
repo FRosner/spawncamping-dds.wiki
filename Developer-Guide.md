@@ -32,4 +32,4 @@ In order to add visualizations to DDS, you have to do three major steps:
 2. Write one or multiple DDS core functions that send your `Servable` to the web server
 3. Tell `main.js` how to draw that servable
  1. Extend `Visualization` prototype and implement the draw and clean-up methods
- 2. Populate your custom visualization object with the transmitted data from the servable
+ 2. Populate your custom visualization object inside `main.js` with the transmitted data from the servable
