@@ -36,4 +36,17 @@ In order to add new visualizations to DDS, you have to do three major steps:
 
 ### Extending the Servable Trait
 
-A `Servable` is basically any object that can be serialized into a JavaScript object. This will be done automatically for you, so you just have to provide two things: (1) a servable type string and (2) a 
+A `Servable` is basically any object that can be serialized into a JavaScript object. This will be done automatically for you, so you just have to provide two things: (1) a `servableType` and (2) a `spray.json.JsValue` which represents the data you want to transport to the front-end.
+
+The `servableType` will be used in the if statement in the `main.js` to pick the correct JavaScript prototype for your data. So you need to add another if branch there looking for your type. Make sure that the type string is not already used by another servable.
+
+The `JsValue` can be anything (an object, an array, a primitive). It will be serialized to a JSON object and put into the `content` field of the servable object.
+
+So a simple servable storing a single integer number would look like this when serialized:
+```javascript
+{
+  "type" : "oneSingleInt",
+  "content" : 2
+}
+```
+The type is determined by `Servable.servableType`, while the content is defined by `Servable.contentAsJson`.
