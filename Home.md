@@ -1,6 +1,6 @@
 ## Current Release
 
-[User Guide for Data-Driven Spark Version 1.6.0](User-Guide)
+[User Guide for Data-Driven Spark Version 1.6.0](User-Guide)  
 [Developer Guide for Data-Driven Spark Version 1.6.0](Developer-Guide)
 
 ## Older Releases
