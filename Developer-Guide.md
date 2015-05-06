@@ -23,3 +23,13 @@ You do not have to use the stuff mentioned there but then things might not be as
 5. Once you are done, drop a message in the issue mentioning @FRosner and requesting a review (maybe create a pull request as well)
 6. React to the reviewer comments and go back to 3. if needed
 7. Wait for the branch to be merged
+
+## Adding DDS Visualizations (back end + front end)
+
+In order to add visualizations to DDS, you have to do three major steps:
+
+1. Provide a custom implementation of a `Servable` that stores the data to visualize
+2. Write one or multiple DDS core functions that send your `Servable` to the web server
+3. Tell `main.js` how to draw that servable
+ 1. Extend `Visualization` prototype and implement the draw and clean-up methods
+ 2. Populate your custom visualization object with the transmitted data from the servable
