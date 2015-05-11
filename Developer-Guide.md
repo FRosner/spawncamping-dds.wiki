@@ -50,3 +50,15 @@ So a simple servable storing a single integer number would look like this when s
 }
 ```
 The type is determined by `Servable.servableType`, while the content is defined by `Servable.contentAsJson`.
+
+### Write a DDS Core Function
+
+All DDS core functions should be member of the `de.frosner.dds.core.DSS` object. Although a core function can (and should if possible) call other core functions, eventuelly there needs to be a call to the private `serve(servable: Servable)` method, which will transmit the servable to the web UI.
+
+So consider you created your own `RowCount extends Servable` that is supposed to transmit the row count of an RDD. The corresponding function could look like this:
+
+```scala
+def rowCount[V](rdd: RDD[V]): Unit = {
+  serve(RowCount(rdd.count))
+}
+```
