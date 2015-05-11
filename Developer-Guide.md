@@ -60,7 +60,7 @@ Then, `RowCount(2l)` will be serialized to:
 }
 ```
 
-### Write a DDS Core Function
+### Writing a DDS Core Function
 
 All DDS core functions should be member of the `de.frosner.dds.core.DSS` object. Although a core function can (and should if possible) call other core functions, eventually there needs to be a call to the private `serve(servable: Servable)` method, which will transmit the servable to the web UI.
 
@@ -70,4 +70,24 @@ So consider you created your own `RowCount extends Servable` that is supposed to
 def rowCount[V](rdd: RDD[V]): Unit = {
   serve(RowCount(rdd.count))
 }
+```
+
+### Creating a Visualization
+
+The next step is simply to add another `if` statement to the `main.js` that is picking up your servable implementation:
+
+```javascript
+// ...
+} else if (servable.type == "rowCount") {
+  // draw the visualization
+} 
+// ...
+```
+
+After you did this, you should write the code that actually displays something. To make the visualization reusable, it is advised to implement the `Visualization.js` prototype. All extending prototypes need to define a `_draw(servableContent)` and a `clearHeader()` method. Documentation about these methods is available in the `Visualization.js`.
+
+If we just wanted to print the row count as simple HTML, the visualization could look the following:
+
+```javascript
+// 
 ```
