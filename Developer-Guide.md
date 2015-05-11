@@ -89,5 +89,31 @@ After you did this, you should write the code that actually displays something. 
 If we just wanted to print the row count as simple HTML, the visualization could look the following:
 
 ```javascript
-// 
+function RowCount() {}
+
+RowCount.prototype = new Visualization();
+RowCount.prototype.constructor = Visualization;
+RowCount.prototype.parent = Visualization.prototype;
+
+RowCount.prototype._draw = function(count) {
+  this._content.innerHTML = "Row count: " + count;
+}
+
+RowCount.prototype.clearHeader = function() {
+  // we don't have any header buttons to clear
+}
+```
+
+Last but not least, you need to create and draw your `RowCount` it to the `main.js`:
+
+```javascript
+// ...
+} else if (servable.type == "rowCount") {
+  document.lastServed = new RowCount()
+    .header(headerId)
+    .content(contentId)
+    .data(servable.content)
+    .draw();
+} 
+// ...
 ```
