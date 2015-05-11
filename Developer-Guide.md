@@ -42,18 +42,27 @@ The `servableType` will be used in the if statement in the `main.js` to pick the
 
 The `JsValue` can be anything (an object, an array, a primitive). It will be serialized to a JSON object and put into the `content` field of the servable object.
 
-So a simple servable storing a single integer number would look like this when serialized:
+So a simple servable storing a single number representing a row count of an RDD could look like this:
+
+```scala
+case class RowCount(count: Long) extends Servable {
+  override val servableType: String = "rowCount"
+  override def contentAsJson: JsValue = JsNumber(count)
+}
+```
+
+Then, `RowCount(2l)` will be serialized to:
+
 ```javascript
 {
-  "type" : "oneSingleInt",
+  "type" : "rowCount",
   "content" : 2
 }
 ```
-The type is determined by `Servable.servableType`, while the content is defined by `Servable.contentAsJson`.
 
 ### Write a DDS Core Function
 
-All DDS core functions should be member of the `de.frosner.dds.core.DSS` object. Although a core function can (and should if possible) call other core functions, eventuelly there needs to be a call to the private `serve(servable: Servable)` method, which will transmit the servable to the web UI.
+All DDS core functions should be member of the `de.frosner.dds.core.DSS` object. Although a core function can (and should if possible) call other core functions, eventually there needs to be a call to the private `serve(servable: Servable)` method, which will transmit the servable to the web UI.
 
 So consider you created your own `RowCount extends Servable` that is supposed to transmit the row count of an RDD. The corresponding function could look like this:
 
