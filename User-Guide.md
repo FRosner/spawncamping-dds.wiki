@@ -1,11 +1,11 @@
-# User Guide for DDS 1.6.0
+# User Guide for DDS 1.7.0
 
 ## Importing DDS
 
 In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions. Depending on the Scala version your Spark is compiled in, select the correct jar. Assuming your Spark is built with 2.10, start your Spark shell with the following parameter and import the core functionality:
 
 ```sh
-spark-shell --jars spawncamping-dds-1.6.0_2.10.jar
+spark-shell --jars spawncamping-dds-1.7.0_2.10.jar
 ```
 
 ```scala
@@ -26,6 +26,12 @@ The server can be started by calling the `start()` function in the Spark shell. 
 ```scala
 start("192.168.0.5", 8081)
 ```
+
+You can also protect your web UI with a password:
+```scala
+start("192.168.0.5", 8081, "pasw1234")
+```
+Note, that this mechanism uses basic HTTP authentication which transmits the password unencrypted. That means you should not reuse any important passwords here and do not rely on the password staying secure when transmitting it over the internet.
 
 ### Stopping the server
 
@@ -288,6 +294,14 @@ Plots a sample of the given GraphX graph based on the edge set. DDS will sample 
 
 It is advised to choose small samples first because the graph layout algorithm and the SVG drawing can be quite slow for huge graphs.
 
+### connectedComponents
+
+```scala
+connectedComponents[VD, ED](graph: graphx.Graph[VD, ED])
+```
+
+Plots the number of nodes and the number of edges for each connected component present in the given graph. 
+
 ### Example Data Sets
 
 To quickly get started with Spark and DDS, you can load one of the available example data sets either as an RDD of case classes or an RDD with a schema.
@@ -343,6 +357,8 @@ When visualizing data in a scatter plot, you can choose whether to apply some ra
 ### Graph Drawing
 
 When displaying a graph in DDS, you can choose to hide / show edge and vertex labels. Toggle the visibility of them using the navigations buttons in the top right corner.
+
+Additionally, you can choose between drawing directed and undirected edges.
 
 ## Logging
 
