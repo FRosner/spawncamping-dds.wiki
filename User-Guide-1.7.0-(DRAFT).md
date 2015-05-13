@@ -1,11 +1,11 @@
-# User Guide for DDS 1.6.0
+# User Guide for DDS 1.7.0
 
 ## Importing DDS
 
 In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions. Depending on the Scala version your Spark is compiled in, select the correct jar. Assuming your Spark is built with 2.10, start your Spark shell with the following parameter and import the core functionality:
 
 ```sh
-spark-shell --jars spawncamping-dds-1.6.0_2.10.jar
+spark-shell --jars spawncamping-dds-1.7.0_2.10.jar
 ```
 
 ```scala
@@ -26,6 +26,12 @@ The server can be started by calling the `start()` function in the Spark shell. 
 ```scala
 start("192.168.0.5", 8081)
 ```
+
+You can also protect your web UI with a password:
+```scala
+start("192.168.0.5", 8081, "pasw1234")
+```
+Note, that this mechanism uses basic HTTP authentication which transmits the password unencrypted. That means you should reuse any important passwords here and do not rely on the password staying secure when transmitting it over the internet.
 
 ### Stopping the server
 
