@@ -320,6 +320,18 @@ val golf = de.frosner.dds.datasets.golf(sc)
 val golf = de.frosner.dds.datasets.golf(sc, sql)
 ```
 
+#### flights
+
+```scala
+// RDD of case classes
+val flights = de.frosner.dds.datasets.flights(sc)
+```
+
+```scala
+// RDD of Rows having a schema
+val flights = de.frosner.dds.datasets.flights(sc, sql)
+```
+
 ## Interactive Visualizations
 
 DDS comes with a set of interactive visualizations at the front-end side. The following sections explains only the visualizations that are truly interactive, i.e. the user can modify it by clicking and pressing buttons. Simple visualizations like tables or line charts are not covered here.
