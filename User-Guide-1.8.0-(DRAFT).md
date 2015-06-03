@@ -159,7 +159,7 @@ graph[ID, VL, EL](vertices: Seq[(ID, VL)], edges: Iterable[(ID, ID, EL)])
 
 Displays a graph defined by the given vertices and edges. A vertex is represented by a pair of an identifier and a label. Edges are pairs of source and target vertex identifiers. You can specify a vertex label (`VL`) as well as an edge label (`EL`) for each vertex and edge, respectively.
 
-### Spark Core / RDD Functions
+### Basic RDD Functions
 
 #### show (RDD)
 
@@ -224,7 +224,7 @@ pieGroups[K, N](grouped: RDD[(K, Iterable[N])])
 
 Computes a pie chart visualizing the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
 
-### RDD Statistics
+### Advanced RDD Statistics
 
 #### summarize
 
