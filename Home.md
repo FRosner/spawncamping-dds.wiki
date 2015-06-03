@@ -1,4 +1,4 @@
-## Current Release (Data-Driven Spark 1.7.0)
+## Current Release (Data-Driven Spark 1.8.0)
 
 - [User Guide](User-Guide)  
 - [Developer Guide](Developer-Guide)
