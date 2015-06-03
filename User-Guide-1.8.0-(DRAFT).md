@@ -255,7 +255,7 @@ Computes a pie chart visualizing the numeric values per group. It is assumed tha
 correlation(rdd: SchemaRDD)
 ```
 
-Computes and shows the Pearson correlation matrix of all numerical columns in the given table. As there is no strategy implemented on how to deal with null values, columns must not be nullable to be used for the computation.
+Computes and shows the Pearson correlation matrix of all numerical columns in the given table. If there are missing values, DDS will only use pairwise complete observations for calculating the correlation of two columns / variables.
 
 #### median
 
