@@ -265,7 +265,9 @@ Computes and shows the Pearson correlation matrix of all numerical columns in th
 mutualInformation(rdd: SchemaRDD)
 ```
 
-Computes and shows a mutual information matrix of all columns in the given table. As of today, numerical values are not binned automatically, so it is strongly advised to bin them before applying this function, as mutual information only works for nominal attributes. Additionally, the mutual information values are not normalized so it is not always useful to compare the values directly without taking the entropy of each column into account.
+Computes and shows a mutual information matrix of all columns in the given table. As of today, numerical values are not binned automatically, so it is strongly advised to bin them before applying this function, as mutual information only works for nominal attributes. 
+
+Note that the mutual information values are not normalized so it is not always useful to compare the values directly without taking the entropy of each column into account.
 
 #### median
 
