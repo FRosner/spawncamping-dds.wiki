@@ -5,6 +5,7 @@
 
 ## Older Releases
 
+- [User Guide (Data-Driven Spark 1.7.0)](User-Guide-1.7.0)
 - [User Guide (Data-Driven Spark 1.6.0)](User-Guide-1.6.0)
 - [User Guide (Data-Driven Spark 1.5.0)](User-Guide-1.5.0)
 - [User Guide (Data-Driven Spark 1.4.0)](User-Guide-1.4.0)  
