@@ -1,11 +1,11 @@
-# User Guide for DDS 1.7.0
+# User Guide for DDS 1.8.0
 
 ## Importing DDS
 
 In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions. Depending on the Scala version your Spark is compiled in, select the correct jar. Assuming your Spark is built with 2.10, start your Spark shell with the following parameter and import the core functionality:
 
 ```sh
-spark-shell --jars spawncamping-dds-1.7.0_2.10.jar
+spark-shell --jars spawncamping-dds-1.8.0_2.10.jar
 ```
 
 ```scala
@@ -159,7 +159,7 @@ graph[ID, VL, EL](vertices: Seq[(ID, VL)], edges: Iterable[(ID, ID, EL)])
 
 Displays a graph defined by the given vertices and edges. A vertex is represented by a pair of an identifier and a label. Edges are pairs of source and target vertex identifiers. You can specify a vertex label (`VL`) as well as an edge label (`EL`) for each vertex and edge, respectively.
 
-### Spark Core / RDD Functions
+### Basic RDD Functions
 
 #### show (RDD)
 
@@ -204,6 +204,28 @@ histogram[N1, N2](values: RDD[N1], buckets: Seq[N2])
 
 Prints a histogram visualizing the given numerical RDD. The second parameter specifies the buckets to use. Example: To get two buckets, one from 0 to 5 and another one from 5 to 10, you can to pass `buckets = List(0,5,10)`.
 
+#### groupAndPie
+
+```scala
+groupAndPie[K, N](readyToGroup: RDD[(K, N)])
+                 (reduceFunction: (N, N) => N)
+                 (implicit num: Numeric[N])
+```
+
+Computes a pie chart visualizing the numeric values per group. It is assumed that there are key-value pairs in each input row, where the key can be used for grouping. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
+
+#### pieGroups
+
+```scala
+pieGroups[K, N](grouped: RDD[(K, Iterable[N])])
+               (reduceFunction: (N, N) => N)
+               (implicit num: Numeric[N])
+```
+
+Computes a pie chart visualizing the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
+
+### Advanced RDD Statistics
+
 #### summarize
 
 ```scala
@@ -229,33 +251,23 @@ summarizeGroups[K, N](grouped: RDD[(K, Iterable[N])])
 
 Shows some basic summary statistics for each of the given groups. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD.
 
-#### groupAndPie
-
-```scala
-groupAndPie[K, N](readyToGroup: RDD[(K, N)])
-                 (reduceFunction: (N, N) => N)
-                 (implicit num: Numeric[N])
-```
-
-Computes a pie chart visualizing the numeric values per group. It is assumed that there are key-value pairs in each input row, where the key can be used for grouping. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
-
-#### pieGroups
-
-```scala
-pieGroups[K, N](grouped: RDD[(K, Iterable[N])])
-               (reduceFunction: (N, N) => N)
-               (implicit num: Numeric[N])
-```
-
-Computes a pie chart visualizing the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
-
 #### correlation
 
 ```scala
 correlation(rdd: SchemaRDD)
 ```
 
-Computes and shows the Pearson correlation matrix of all numerical columns in the given table. As there is no strategy implemented on how to deal with null values, columns must not be nullable to be used for the computation.
+Computes and shows the Pearson correlation matrix of all numerical columns in the given table. If there are missing values, DDS will only use pairwise complete observations for calculating the correlation of two columns / variables.
+
+#### mutualInformation
+
+```scala
+mutualInformation(rdd: SchemaRDD)
+```
+
+Computes and shows a mutual information matrix of all columns in the given table. As of today, numerical values are not binned automatically, so it is strongly advised to bin them before applying this function, as mutual information only works for nominal attributes. 
+
+Note that the mutual information values are not normalized so it is not always useful to compare the values directly without taking the entropy of each column into account.
 
 #### median
 
@@ -320,6 +332,18 @@ val golf = de.frosner.dds.datasets.golf(sc)
 val golf = de.frosner.dds.datasets.golf(sc, sql)
 ```
 
+#### flights
+
+```scala
+// RDD of case classes
+val flights = de.frosner.dds.datasets.flights(sc)
+```
+
+```scala
+// RDD of Rows having a schema
+val flights = de.frosner.dds.datasets.flights(sc, sql)
+```
+
 ## Interactive Visualizations
 
 DDS comes with a set of interactive visualizations at the front-end side. The following sections explains only the visualizations that are truly interactive, i.e. the user can modify it by clicking and pressing buttons. Simple visualizations like tables or line charts are not covered here.
@@ -359,6 +383,12 @@ When visualizing data in a scatter plot, you can choose whether to apply some ra
 When displaying a graph in DDS, you can choose to hide / show edge and vertex labels. Toggle the visibility of them using the navigations buttons in the top right corner.
 
 Additionally, you can choose between drawing directed and undirected edges.
+
+### Heat Maps
+
+When visualizing matrices as heat maps, it sometimes makes sense to try different color scales. As of today, DDS offers one two-color scale and one three-color scale. You can select the corresponding scale by clicking the colored buttons in the header menu.
+
+It is also possible to customize the range of the color scale (min, max). For example, it makes sense to use a three color scale and (-1, 1) range when looking at a correlation matrix. Specify min and max values using the two input fields labeled "z", residing in the header menu.
 
 ## Logging
 
