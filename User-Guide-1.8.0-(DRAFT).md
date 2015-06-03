@@ -259,6 +259,14 @@ correlation(rdd: SchemaRDD)
 
 Computes and shows the Pearson correlation matrix of all numerical columns in the given table. If there are missing values, DDS will only use pairwise complete observations for calculating the correlation of two columns / variables.
 
+#### mutualInformation
+
+```scala
+mutualInformation(rdd: SchemaRDD)
+```
+
+Computes and shows a mutual information matrix of all columns in the given table. As of today, numerical values are not binned automatically, so it is strongly advised to bin them before applying this function, as mutual information only works for nominal attributes. Additionally, the mutual information values are not normalized so it is not always useful to compare the values directly without taking the entropy of each column into account.
+
 #### median
 
 ```scala
