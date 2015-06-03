@@ -360,6 +360,10 @@ When displaying a graph in DDS, you can choose to hide / show edge and vertex la
 
 Additionally, you can choose between drawing directed and undirected edges.
 
+### Heat Maps
+
+When visualizing matrices as heat maps, it sometimes makes sense to try different color scales. As of today, DDS offers one two-color scale and one three-color scale. You can select the corresponding scale by clicking the colored buttons in the header menu.
+
 ## Logging
 
 DDS currently uses the Apache log4j logger which is also used by Spark. So you can configure the logging in the same way you configure logging in Spark.
