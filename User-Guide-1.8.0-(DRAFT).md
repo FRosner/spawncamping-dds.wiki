@@ -204,6 +204,28 @@ histogram[N1, N2](values: RDD[N1], buckets: Seq[N2])
 
 Prints a histogram visualizing the given numerical RDD. The second parameter specifies the buckets to use. Example: To get two buckets, one from 0 to 5 and another one from 5 to 10, you can to pass `buckets = List(0,5,10)`.
 
+#### groupAndPie
+
+```scala
+groupAndPie[K, N](readyToGroup: RDD[(K, N)])
+                 (reduceFunction: (N, N) => N)
+                 (implicit num: Numeric[N])
+```
+
+Computes a pie chart visualizing the numeric values per group. It is assumed that there are key-value pairs in each input row, where the key can be used for grouping. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
+
+#### pieGroups
+
+```scala
+pieGroups[K, N](grouped: RDD[(K, Iterable[N])])
+               (reduceFunction: (N, N) => N)
+               (implicit num: Numeric[N])
+```
+
+Computes a pie chart visualizing the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
+
+### RDD Statistics
+
 #### summarize
 
 ```scala
@@ -228,26 +250,6 @@ summarizeGroups[K, N](grouped: RDD[(K, Iterable[N])])
 ```
 
 Shows some basic summary statistics for each of the given groups. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD.
-
-#### groupAndPie
-
-```scala
-groupAndPie[K, N](readyToGroup: RDD[(K, N)])
-                 (reduceFunction: (N, N) => N)
-                 (implicit num: Numeric[N])
-```
-
-Computes a pie chart visualizing the numeric values per group. It is assumed that there are key-value pairs in each input row, where the key can be used for grouping. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
-
-#### pieGroups
-
-```scala
-pieGroups[K, N](grouped: RDD[(K, Iterable[N])])
-               (reduceFunction: (N, N) => N)
-               (implicit num: Numeric[N])
-```
-
-Computes a pie chart visualizing the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
 
 #### correlation
 
