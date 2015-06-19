@@ -167,7 +167,7 @@ Displays a graph defined by the given vertices and edges. A vertex is represente
 show[V](rdd: RDD[V], sampleSize: Int = 100)(implicit tag: TypeTag[V])
 ```
 
-Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers) or composite ones (collections, case classes), as well as SchemaRDDs. The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
+Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers) or composite ones (collections, case classes), as well as DataFrames. The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
 
 If the RDD has a schema associated with the columns, DDS will display the column type and the nullable flag in the column header. A nullable age column would show `Age [Double*]`, while an id column might be `ID [String]`, because it is not nullable.
 
@@ -254,7 +254,7 @@ Shows some basic summary statistics for each of the given groups. It is assumed 
 #### correlation
 
 ```scala
-correlation(rdd: SchemaRDD)
+correlation(rdd: DataFrame)
 ```
 
 Computes and shows the Pearson correlation matrix of all numerical columns in the given table. If there are missing values, DDS will only use pairwise complete observations for calculating the correlation of two columns / variables.
@@ -262,7 +262,7 @@ Computes and shows the Pearson correlation matrix of all numerical columns in th
 #### mutualInformation
 
 ```scala
-mutualInformation(rdd: SchemaRDD)
+mutualInformation(rdd: DataFrame)
 ```
 
 Computes and shows a mutual information matrix of all columns in the given table. As of today, numerical values are not binned automatically, so it is strongly advised to bin them before applying this function, as mutual information only works for nominal attributes. 
@@ -316,7 +316,7 @@ Plots the number of nodes and the number of edges for each connected component p
 
 ### Example Data Sets
 
-To quickly get started with Spark and DDS, you can load one of the available example data sets either as an RDD of case classes or an RDD with a schema.
+To quickly get started with Spark and DDS, you can load one of the available example data sets either as an RDD of case classes or a data frame.
 
 To access a data set you need to pass your Spark context (`sc`). If you want to apply a schema, you also need to pass a SQL context (`sql`). You may also provide them as implicits.
 
@@ -328,7 +328,7 @@ val golf = de.frosner.dds.datasets.golf(sc)
 ```
 
 ```scala
-// RDD of Rows having a schema
+// DataFrame
 val golf = de.frosner.dds.datasets.golf(sc, sql)
 ```
 
@@ -340,7 +340,7 @@ val flights = de.frosner.dds.datasets.flights(sc)
 ```
 
 ```scala
-// RDD of Rows having a schema
+// DataFrame
 val flights = de.frosner.dds.datasets.flights(sc, sql)
 ```
 
