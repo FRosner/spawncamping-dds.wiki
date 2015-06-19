@@ -284,6 +284,10 @@ Calculates the median of a given numeric data set. Note that this operation can 
 dashboard(dataFrame: DataFrame)
 ```
 
+Gives an overview of the given data set in form of a dashboard. The dashboard contains a sample of 100 rows, a correlation and mutual information matrix as well as summary statistics for each column.
+
+However, this function is still in alpha stage as it uses mutual information without binning on numerical columns and is not very efficient in terms of layout :-1: 
+
 ### GraphX Functions
 
 #### showVertexSample
