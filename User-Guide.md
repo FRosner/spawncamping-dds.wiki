@@ -278,6 +278,12 @@ median[N: ClassTag](values: RDD[N])
 
 Calculates the median of a given numeric data set. Note that this operation can be computationally expensive, as it requires a distributed sort and lookup.
 
+#### dashboard (alpha)
+
+```scala
+dashboard(dataFrame: DataFrame)
+```
+
 ### GraphX Functions
 
 #### showVertexSample
