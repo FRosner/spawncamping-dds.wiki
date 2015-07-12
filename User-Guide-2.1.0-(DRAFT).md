@@ -43,7 +43,7 @@ To get a list of all available functions use the `help()` function. To get help 
 
 Besides the functions based on RDDs, DDS offers a bunch of generic plotting functions not related to Spark. They can be used to plot charts or display tables in the browser from any data source you have.
 
-### Scala / Sequence Functions
+### Scala Functions
 
 #### line
 
@@ -159,7 +159,7 @@ graph[ID, VL, EL](vertices: Seq[(ID, VL)], edges: Iterable[(ID, ID, EL)])
 
 Displays a graph defined by the given vertices and edges. A vertex is represented by a pair of an identifier and a label. Edges are pairs of source and target vertex identifiers. You can specify a vertex label (`VL`) as well as an edge label (`EL`) for each vertex and edge, respectively.
 
-### Basic RDD Functions
+### Spark Core Functions
 
 #### show (RDD)
 
@@ -167,9 +167,7 @@ Displays a graph defined by the given vertices and edges. A vertex is represente
 show[V](rdd: RDD[V], sampleSize: Int = 100)(implicit tag: TypeTag[V])
 ```
 
-Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers) or composite ones (collections, case classes), as well as DataFrames. The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
-
-If the RDD has a schema associated with the columns, DDS will display the column type and the nullable flag in the column header. A nullable age column would show `Age [Double*]`, while an id column might be `ID [String]`, because it is not nullable.
+Prints the first lines of the given RDD in a table. The second (optional) argument determines the number of rows to show. DDS can show RDDs of simple values (e.g. strings, numbers) or composite ones (collections, case classes). The values of that RDD need to have a type tag, i.e. if they are custom classes they need to be defined top level.
 
 #### bar
 
@@ -224,8 +222,6 @@ pieGroups[K, N](grouped: RDD[(K, Iterable[N])])
 
 Computes a pie chart visualizing the numeric values per group. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD. DDS will apply the given reduce function to the values of each group before plotting the reduced value in a segment.
 
-### Advanced RDD Statistics
-
 #### summarize
 
 ```scala
@@ -251,6 +247,27 @@ summarizeGroups[K, N](grouped: RDD[(K, Iterable[N])])
 
 Shows some basic summary statistics for each of the given groups. It is assumed that there is one input row per group and is usually a result of a group-by operation on an RDD.
 
+#### median
+
+```scala
+median[N: ClassTag](values: RDD[N])
+                   (implicit num: Numeric[N] = null)
+```
+
+Calculates the median of a given numeric data set. Note that this operation can be computationally expensive, as it requires a distributed sort and lookup.
+
+### Spark SQL Functions
+
+#### show (DataFrame)
+
+```scala
+show(dataFrame: DataFrame, sampleSize: Int = 100)
+```
+
+Prints the first lines of the given data frame in a table. The second (optional) argument determines the number of rows to show.
+
+DDS will display the column type and the nullable flag in the column header. A nullable age column would show `Age [Double*]`, while an id column might be `ID [String]`, because it is not nullable.
+
 #### correlation
 
 ```scala
@@ -269,15 +286,6 @@ Computes and shows a mutual information matrix of all columns in the given table
 
 Note that the mutual information values are not normalized so it is not always useful to compare the values directly without taking the entropy of each column into account.
 
-#### median
-
-```scala
-median[N: ClassTag](values: RDD[N])
-                   (implicit num: Numeric[N] = null)
-```
-
-Calculates the median of a given numeric data set. Note that this operation can be computationally expensive, as it requires a distributed sort and lookup.
-
 #### dashboard (alpha)
 
 ```scala
@@ -288,7 +296,7 @@ Gives an overview of the given data set in form of a dashboard. The dashboard co
 
 However, this function is still in alpha stage as it uses mutual information without binning on numerical columns and is not very efficient in terms of layout :-1: 
 
-### GraphX Functions
+### Spark GraphX Functions
 
 #### showVertexSample
 
