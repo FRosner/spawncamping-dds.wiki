@@ -36,11 +36,13 @@ In order to add new visualizations to DDS, you have to do three major steps:
 
 ### Extending the Servable Trait
 
-A `Servable` is basically any object that can be serialized into a JavaScript object. This will be done automatically for you, so you just have to provide two things: (1) a `servableType` and (2) a `spray.json.JsValue` which represents the data you want to transport to the front-end.
+A `Servable` is basically any object that can be serialized into a JavaScript object. This will be done automatically for you, so you just have to provide three things: (1) a `servableType`, (2) a `spray.json.JsValue` which represents the data you want to transport to the front-end and (3) a `title`.
 
 The `servableType` will be used in the if statement in the `main.js` to pick the correct JavaScript prototype for your data. So you need to add another if branch there looking for your type. Make sure that the type string is not already used by another servable.
 
 The `JsValue` can be anything (an object, an array, a primitive). It will be serialized to a JSON object and put into the `content` field of the servable object.
+
+The title is a String value and will be displayed in the left of the corresponding header div.
 
 So a simple servable storing a single number representing a row count of an RDD could look like this:
 
@@ -48,6 +50,7 @@ So a simple servable storing a single number representing a row count of an RDD 
 case class RowCount(count: Long) extends Servable {
   override val servableType: String = "rowCount"
   override def contentAsJson: JsValue = JsNumber(count)
+  override val title: String = "Count"
 }
 ```
 
@@ -56,6 +59,7 @@ Then, `RowCount(2l)` will be serialized to:
 ```javascript
 {
   "type" : "rowCount",
+  "title" : "Count",
   "content" : 2
 }
 ```
@@ -84,7 +88,7 @@ The next step is simply to add another `if` statement to the `main.js` that is p
 // ...
 ```
 
-After you did this, you should write the code that actually displays something. To make the visualization reusable, it is advised to implement the `Visualization.js` prototype. All extending prototypes need to define a `_draw(servableContent)` and a `clearHeader()` method. Documentation about these methods is available in the `Visualization.js`.
+After you did this, you should write the code that actually displays something. To make the visualization reusable, it is advised to implement the `Visualization.js` prototype. All extending prototypes need to define a `_draw(servableContent)` and a `_clear()` method. Documentation about these methods is available in the `Visualization.js`.
 
 If we just wanted to print the row count as simple HTML, the visualization could look the following:
 
@@ -99,7 +103,7 @@ RowCount.prototype._draw = function(count) {
   this._content.innerHTML = "Row count: " + count;
 }
 
-RowCount.prototype.clearHeader = function() {
+RowCount.prototype._clear = function() {
   // we don't have any header buttons to clear
 }
 ```
@@ -109,11 +113,8 @@ Last but not least, you need to create and draw your `RowCount` it to the `main.
 ```javascript
 // ...
 } else if (servable.type == "rowCount") {
-  document.lastServed = new RowCount()
-    .header(headerId)
-    .content(contentId)
-    .data(servable.content)
-    .draw();
+  toDraw = new RowCount()
+    .data(servable.content);
 } 
 // ...
 ```
