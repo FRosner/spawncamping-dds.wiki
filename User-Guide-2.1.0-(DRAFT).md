@@ -274,7 +274,7 @@ DDS will display the column type and the nullable flag in the column header. A n
 bar(dataFrame: DataFrame, (optional) nullValue: Any)
 ```
 
-Prints a bar chart visualizing the count of all distinct values in a data frame column. You can optionally specify a null value to replace missing values with. Otherwise, DDS will use Scala's `Option` to represent nullable columns. It is recommended to execute it only on non-numeric columns. Use the histogram function for numeric RDDs instead.
+Prints a bar chart visualizing the count of all distinct values in a data frame column. You can optionally specify a null value to replace missing values with. Otherwise, DDS will use Scala's `Option` to represent nullable columns. It is recommended to execute it only on non-numeric columns. Use the histogram function for numeric columns instead.
 
 #### pie
 
@@ -282,7 +282,24 @@ Prints a bar chart visualizing the count of all distinct values in a data frame 
 pie(dataFrame: DataFrame, (optional) nullValue: Any)
 ```
 
-Prints a pie chart visualizing the count of all distinct values in a data frame column. You can optionally specify a null value to replace missing values with. Otherwise, DDS will use Scala's `Option` to represent nullable columns. It is recommended to execute it only on non-numeric columns. Use the histogram function for numeric RDDs instead.
+Prints a pie chart visualizing the count of all distinct values in a data frame column. You can optionally specify a null value to replace missing values with. Otherwise, DDS will use Scala's `Option` to represent nullable columns. It is recommended to execute it only on non-numeric columns. Use the histogram function for numeric columns instead.
+
+#### histogram (fixed number of buckets)
+
+```scala
+histogram(dataFrame: DataFrame, (optional) numBuckets: Int)
+```
+
+Prints a histogram visualizing the given numerical data frame column. The second (optional) parameter specifies the number of evenly distributed buckets. If no number is given, DDS will apply Sturge's formula to compute the optimal number of bins (assuming Gaussian distribution).
+
+#### histogram (fixed bucket borders)
+
+```scala
+histogram[N](dataFrame: DataFrame, buckets: Seq[N])
+            (implicit num: Numeric[N])
+```
+
+Prints a histogram visualizing the given numerical data frame column. The second parameter specifies the buckets to use. Example: To get two buckets, one from 0 to 5 and another one from 5 to 10, you can to pass `buckets = List(0,5,10)`.
 
 #### correlation
 
