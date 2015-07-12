@@ -161,7 +161,7 @@ Displays a graph defined by the given vertices and edges. A vertex is represente
 
 ### Spark Core Functions
 
-#### show (RDD)
+#### show
 
 ```scala
 show[V](rdd: RDD[V], sampleSize: Int = 100)(implicit tag: TypeTag[V])
