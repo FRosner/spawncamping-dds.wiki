@@ -268,6 +268,22 @@ Prints the first lines of the given data frame in a table. The second (optional)
 
 DDS will display the column type and the nullable flag in the column header. A nullable age column would show `Age [Double*]`, while an id column might be `ID [String]`, because it is not nullable.
 
+#### bar
+
+```scala
+bar(dataFrame: DataFrame, (optional) nullValue: Any)
+```
+
+Prints a bar chart visualizing the count of all distinct values in data frame column. You can optionally specify a null value to replace missing values with. Otherwise, DDS will use Scala's `Option` to represent nullable columns. It is recommended to execute it only on non-numeric columns. Use the histogram function for numeric RDDs instead.
+
+#### pie
+
+```scala
+pie(dataFrame: DataFrame, (optional) nullValue: Any)
+```
+
+Prints a pie chart visualizing the count of all distinct values in data frame column. You can optionally specify a null value to replace missing values with. Otherwise, DDS will use Scala's `Option` to represent nullable columns. It is recommended to execute it only on non-numeric columns. Use the histogram function for numeric RDDs instead.
+
 #### correlation
 
 ```scala
