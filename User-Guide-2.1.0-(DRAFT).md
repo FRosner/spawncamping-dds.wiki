@@ -274,7 +274,7 @@ DDS will display the column type and the nullable flag in the column header. A n
 bar(dataFrame: DataFrame, (optional) nullValue: Any)
 ```
 
-Prints a bar chart visualizing the count of all distinct values in data frame column. You can optionally specify a null value to replace missing values with. Otherwise, DDS will use Scala's `Option` to represent nullable columns. It is recommended to execute it only on non-numeric columns. Use the histogram function for numeric RDDs instead.
+Prints a bar chart visualizing the count of all distinct values in a data frame column. You can optionally specify a null value to replace missing values with. Otherwise, DDS will use Scala's `Option` to represent nullable columns. It is recommended to execute it only on non-numeric columns. Use the histogram function for numeric RDDs instead.
 
 #### pie
 
@@ -282,7 +282,7 @@ Prints a bar chart visualizing the count of all distinct values in data frame co
 pie(dataFrame: DataFrame, (optional) nullValue: Any)
 ```
 
-Prints a pie chart visualizing the count of all distinct values in data frame column. You can optionally specify a null value to replace missing values with. Otherwise, DDS will use Scala's `Option` to represent nullable columns. It is recommended to execute it only on non-numeric columns. Use the histogram function for numeric RDDs instead.
+Prints a pie chart visualizing the count of all distinct values in a data frame column. You can optionally specify a null value to replace missing values with. Otherwise, DDS will use Scala's `Option` to represent nullable columns. It is recommended to execute it only on non-numeric columns. Use the histogram function for numeric RDDs instead.
 
 #### correlation
 
