@@ -301,10 +301,18 @@ histogram[N](dataFrame: DataFrame, buckets: Seq[N])
 
 Prints a histogram visualizing the given numerical data frame column. The second parameter specifies the buckets to use. Example: To get two buckets, one from 0 to 5 and another one from 5 to 10, you can to pass `buckets = List(0,5,10)`.
 
+#### median
+
+```scala
+median(dataFrame: DataFrame)
+```
+
+Calculates the median of a given numeric data frame column. Note that this operation can be computationally expensive, as it requires a distributed sort and lookup.
+
 #### correlation
 
 ```scala
-correlation(rdd: DataFrame)
+correlation(dataFrame: DataFrame)
 ```
 
 Computes and shows the Pearson correlation matrix of all numerical columns in the given table. If there are missing values, DDS will only use pairwise complete observations for calculating the correlation of two columns / variables.
