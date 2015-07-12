@@ -320,12 +320,12 @@ Computes and shows the Pearson correlation matrix of all numerical columns in th
 #### mutualInformation
 
 ```scala
-mutualInformation(rdd: DataFrame)
+mutualInformation(rdd: DataFrame, (optional) normalization: String)
 ```
 
 Computes and shows a mutual information matrix of all columns in the given table. As of today, numerical values are not binned automatically, so it is strongly advised to bin them before applying this function, as mutual information only works for nominal attributes. 
 
-Note that the mutual information values are not normalized so it is not always useful to compare the values directly without taking the entropy of each column into account.
+The mutual information will be rescaled using the maximum entropy of both variables. If no normalization is desired, the second parameter can be set to `"none"`.
 
 #### dashboard (alpha)
 
