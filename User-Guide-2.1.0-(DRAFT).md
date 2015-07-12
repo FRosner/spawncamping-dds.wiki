@@ -188,10 +188,10 @@ Prints a pie chart visualizing the count of all distinct values in this RDD. It 
 #### histogram (fixed number of buckets)
 
 ```scala
-histogram[N](values: RDD[N], numBuckets: Int = 100)(implicit num: Numeric[N])
+histogram[N](values: RDD[N], (optional) numBuckets: Int)(implicit num: Numeric[N])
 ```
 
-Prints a histogram visualizing the given numerical RDD. The second (optional) parameter specifies the number of evenly distributed buckets.
+Prints a histogram visualizing the given numerical RDD. The second (optional) parameter specifies the number of evenly distributed buckets. If no number is given, DDS will apply Sturge's formula to compute the optimal number of bins (assuming Gaussian distribution).
 
 #### histogram (fixed bucket borders)
 
