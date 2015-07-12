@@ -258,7 +258,7 @@ Calculates the median of a given numeric data set. Note that this operation can 
 
 ### Spark SQL Functions
 
-#### show (DataFrame)
+#### show
 
 ```scala
 show(dataFrame: DataFrame, sampleSize: Int = 100)
