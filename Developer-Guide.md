@@ -66,7 +66,7 @@ Then, `RowCount(2l)` will be serialized to:
 
 ### Writing a DDS Core Function
 
-All DDS core functions should be member of the `de.frosner.dds.core.DSS` object. Although a core function can (and should if possible) call other core functions, eventually there needs to be a call to the private `serve(servable: Servable)` method, which will transmit the servable to the web UI.
+All DDS core functions should be member of the `de.frosner.dds.core.DDS` object. Although a core function can (and should if possible) call other core functions, eventually there needs to be a call to the private `serve(servable: Servable)` method, which will transmit the servable to the web UI.
 
 So consider you created your own `RowCount extends Servable` that is supposed to transmit the row count of an RDD. The corresponding function could look like this:
 
