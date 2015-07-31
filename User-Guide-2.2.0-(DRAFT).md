@@ -1,11 +1,11 @@
-# User Guide for DDS 2.1.0
+# User Guide for DDS 2.2.0
 
 ## Importing DDS
 
 In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions. Depending on the Scala version your Spark is compiled in, select the correct jar. Assuming your Spark is built with 2.10, start your Spark shell with the following parameter and import the core functionality:
 
 ```sh
-spark-shell --jars spawncamping-dds-2.1.0_2.10.jar
+spark-shell --jars spawncamping-dds-2.2.0_2.10.jar
 ```
 
 ```scala
@@ -325,7 +325,7 @@ mutualInformation(dataFrame: DataFrame, (optional) normalization: String)
 
 Computes and shows a mutual information matrix of all columns in the given table. As of today, numerical values are not binned automatically, so it is strongly advised to bin them before applying this function, as mutual information only works for nominal attributes. 
 
-The mutual information will be rescaled using the maximum entropy of both variables. If no normalization is desired, the second parameter can be set to `"none"`.
+The mutual information will be rescaled using the maximum entropy of both variables. If no normalization is desired, the second parameter can be set to `"none"`. Please note that in case the entropy of a column is 0, the normalization might not be defined. This is reflected in a black cell in the heatmap.
 
 #### summarize
 
