@@ -1,11 +1,11 @@
-# User Guide for DDS 2.1.0
+# User Guide for DDS 2.2.0
 
 ## Importing DDS
 
 In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions. Depending on the Scala version your Spark is compiled in, select the correct jar. Assuming your Spark is built with 2.10, start your Spark shell with the following parameter and import the core functionality:
 
 ```sh
-spark-shell --jars spawncamping-dds-2.1.0_2.10.jar
+spark-shell --jars spawncamping-dds-2.2.0_2.10.jar
 ```
 
 ```scala
@@ -323,9 +323,9 @@ Computes and shows the Pearson correlation matrix of all numerical columns in th
 mutualInformation(dataFrame: DataFrame, (optional) normalization: String)
 ```
 
-Computes and shows a mutual information matrix of all columns in the given table. As of today, numerical values are not binned automatically, so it is strongly advised to bin them before applying this function, as mutual information only works for nominal attributes. 
+Computes and shows a mutual information matrix of all columns in the given table. Although numerical values will be binned automatically, date values are not binned so far. It is strongly advised to bin them before applying this function.
 
-The mutual information will be rescaled using the maximum entropy of both variables. If no normalization is desired, the second parameter can be set to `"none"`.
+The mutual information will be rescaled using the maximum entropy of both variables. If no normalization is desired, the second parameter can be set to `"none"`. Please note that in case the entropy of a column is 0, the normalization might not be defined. This is reflected in a black cell in the heatmap.
 
 #### summarize
 
@@ -447,9 +447,9 @@ When visualizing data in a scatter plot, you can choose whether to apply some ra
 
 ### Graph Drawing
 
-When displaying a graph in DDS, you can choose to hide / show edge and vertex labels. Toggle the visibility of them using the navigations buttons in the top right corner.
+When displaying a graph in DDS, you can choose to hide / show edge and vertex labels. Toggle the visibility of them using the navigations buttons in the top right corner. Additionally, you can choose between drawing directed and undirected edges.
 
-Additionally, you can choose between drawing directed and undirected edges.
+In order to interact with the layout, you can drag and drop vertices to change their position.
 
 ### Heat Maps
 
@@ -459,4 +459,4 @@ It is also possible to customize the range of the color scale (min, max). For ex
 
 ## Logging
 
-DDS currently uses the Apache log4j logger which is also used by Spark. So you can configure the logging in the same way you configure logging in Spark.
+DDS currently uses the Apache log4j logger which is also used by Spark. So you can configure the logging in the same way you configure logging in Spark. The logger is called `DDS`.
