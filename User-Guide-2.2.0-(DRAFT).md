@@ -447,9 +447,9 @@ When visualizing data in a scatter plot, you can choose whether to apply some ra
 
 ### Graph Drawing
 
-When displaying a graph in DDS, you can choose to hide / show edge and vertex labels. Toggle the visibility of them using the navigations buttons in the top right corner.
+When displaying a graph in DDS, you can choose to hide / show edge and vertex labels. Toggle the visibility of them using the navigations buttons in the top right corner. Additionally, you can choose between drawing directed and undirected edges.
 
-Additionally, you can choose between drawing directed and undirected edges.
+In order to interact with the layout, you can drag and drop vertices to change their position.
 
 ### Heat Maps
 
