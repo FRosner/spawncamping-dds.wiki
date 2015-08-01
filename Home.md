@@ -1,7 +1,7 @@
 ## Current Release (Data-Driven Spark 2.2.0)
 
-- [User Guide](User-Guide)  
-- [Developer Guide](Developer-Guide)
+- [User Guide (Current Release)](User-Guide)  
+- [Developer Guide (Current Release)](Developer-Guide)
 
 ## Older Releases
 
