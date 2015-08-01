@@ -459,4 +459,4 @@ It is also possible to customize the range of the color scale (min, max). For ex
 
 ## Logging
 
-DDS currently uses the Apache log4j logger which is also used by Spark. So you can configure the logging in the same way you configure logging in Spark.
+DDS currently uses the Apache log4j logger which is also used by Spark. So you can configure the logging in the same way you configure logging in Spark. The logger is called `DDS`.
