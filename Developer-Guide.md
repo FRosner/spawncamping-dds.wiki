@@ -30,9 +30,9 @@ In order to add new visualizations to DDS, you have to do three major steps:
 
 1. Provide a custom implementation of a `Servable` that stores the data to visualize _[Scala]_
 2. Write one or multiple DDS core functions that send your `Servable` to the web server _[Scala]_
-3. Tell `main.js` how to draw that servable _[JavaScript]_
+3. Tell `draw.js` how to draw that servable _[JavaScript]_
  1. Extend `Visualization` prototype and implement the draw and clean-up methods
- 2. Populate your custom visualization object inside `main.js` with the transmitted data from the servable
+ 2. Populate your custom visualization object inside `draw.js` with the transmitted data from the servable
 
 ### Extending the Servable Trait
 
@@ -88,27 +88,35 @@ The next step is simply to add another `if` statement to the `main.js` that is p
 // ...
 ```
 
-After you did this, you should write the code that actually displays something. To make the visualization reusable, it is advised to implement the `Visualization.js` prototype. All extending prototypes need to define a `_draw(servableContent)` and a `_clear()` method. Documentation about these methods is available in the `Visualization.js`.
+After you did this, you should write the code that actually displays something. To make the visualization reusable, it is advised to implement the `Visualization.js` prototype (defined as a require.js module). All extending prototypes need to define a `_draw(servableContent)` and a `_clear()` method. Documentation about these methods is available in the `Visualization.js`.
 
 If we just wanted to print the row count as simple HTML, the visualization could look the following:
 
 ```javascript
-function RowCount() {}
+define(function(require) {
 
-RowCount.prototype = new Visualization();
-RowCount.prototype.constructor = Visualization;
-RowCount.prototype.parent = Visualization.prototype;
+  var Visualization = require("Visualization");
 
-RowCount.prototype._draw = function(count) {
-  this._content.innerHTML = "Row count: " + count;
-}
+  function RowCount() {}
 
-RowCount.prototype._clear = function() {
-  // we don't have any header buttons to clear
+  RowCount.prototype = new Visualization();
+  RowCount.prototype.constructor = Visualization;
+  RowCount.prototype.parent = Visualization.prototype;
+  
+  RowCount.prototype._draw = function(count) {
+    this._content.innerHTML = "Row count: " + count;
+  }
+  
+  RowCount.prototype._clear = function() {
+    // we don't have any header buttons to clear
+  }
+
+  return RowCount;
+
 }
 ```
 
-Last but not least, you need to create and draw your `RowCount` it to the `main.js`:
+Last but not least, you need to create and draw your `RowCount` it to the `draw.js`:
 
 ```javascript
 // ...
