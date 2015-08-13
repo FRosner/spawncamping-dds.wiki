@@ -411,6 +411,15 @@ val flights = de.frosner.dds.datasets.flights(sc)
 val flights = de.frosner.dds.datasets.flights(sc, sql)
 ```
 
+#### enron
+
+This data set contains a network of e-mail communications between (mostly) senior managers of Enron. It is available at the [Stanford Large Network Dataset Collection](http://snap.stanford.edu/data).
+
+```scala
+// Graph
+val network = de.frosner.dds.datasets.enron(sc)
+```
+
 ## Interactive Visualizations
 
 DDS comes with a set of interactive visualizations at the front-end side. The following sections explains only the visualizations that are truly interactive, i.e. the user can modify it by clicking and pressing buttons. Simple visualizations like tables or line charts are not covered here.
