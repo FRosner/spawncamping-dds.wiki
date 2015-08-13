@@ -403,6 +403,8 @@ val golf = de.frosner.dds.datasets.golf(sc, sql)
 
 #### flights
 
+In the flights data set you will find a subset of rows and column taken from the [Bureau of Transportation Statistics](http://www.transtats.bts.gov/DL_SelectFields.asp?Table_ID=236). They contain information about flights and their corresponding delay.
+
 ```scala
 // RDD of case classes
 val flights = de.frosner.dds.datasets.flights(sc)
