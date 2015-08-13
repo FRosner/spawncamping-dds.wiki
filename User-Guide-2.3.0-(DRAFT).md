@@ -389,6 +389,8 @@ To access a data set you need to pass your Spark context (`sc`). If you want to 
 
 #### golf
 
+The golf data set is a small artificial example used for explaining classification problems. It was obtained from [LearningJS](https://github.com/yandongliu/learningjs/blob/master/golf.csv).
+
 ```scala
 // RDD of case classes
 val golf = de.frosner.dds.datasets.golf(sc)
