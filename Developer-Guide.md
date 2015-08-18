@@ -116,7 +116,7 @@ define(function(require) {
 }
 ```
 
-Last but not least, you need to create and draw your `RowCount` it to the `draw.js`:
+Last but not least, you need to create and add your `RowCount` to the `draw.js`:
 
 ```javascript
 // ...
