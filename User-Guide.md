@@ -1,11 +1,11 @@
-# User Guide for DDS 2.2.0
+# User Guide for DDS 2.3.0
 
 ## Importing DDS
 
 In order to use DDS in your Spark shell, you need to add it to your classpath and import the DDS core functions. Depending on the Scala version your Spark is compiled in, select the correct jar. Assuming your Spark is built with 2.10, start your Spark shell with the following parameter and import the core functionality:
 
 ```sh
-spark-shell --jars spawncamping-dds-2.2.0_2.10.jar
+spark-shell --jars spawncamping-dds-2.3.0_2.10.jar
 ```
 
 ```scala
@@ -389,6 +389,8 @@ To access a data set you need to pass your Spark context (`sc`). If you want to 
 
 #### golf
 
+The golf data set is a small artificial example used for explaining classification problems. It was obtained from [LearningJS](https://github.com/yandongliu/learningjs/blob/master/golf.csv).
+
 ```scala
 // RDD of case classes
 val golf = de.frosner.dds.datasets.golf(sc)
@@ -401,6 +403,8 @@ val golf = de.frosner.dds.datasets.golf(sc, sql)
 
 #### flights
 
+In the flights data set you will find a subset of rows and column taken from the [Bureau of Transportation Statistics](http://www.transtats.bts.gov/DL_SelectFields.asp?Table_ID=236). They contain information about flights and their corresponding delay.
+
 ```scala
 // RDD of case classes
 val flights = de.frosner.dds.datasets.flights(sc)
@@ -409,6 +413,15 @@ val flights = de.frosner.dds.datasets.flights(sc)
 ```scala
 // DataFrame
 val flights = de.frosner.dds.datasets.flights(sc, sql)
+```
+
+#### enron
+
+This data set contains a network of e-mail communications between (mostly) senior managers of Enron. It is available at the [Stanford Large Network Dataset Collection](http://snap.stanford.edu/data).
+
+```scala
+// Graph
+val network = de.frosner.dds.datasets.enron(sc)
 ```
 
 ## Interactive Visualizations
