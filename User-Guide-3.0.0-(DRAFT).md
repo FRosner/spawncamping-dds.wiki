@@ -12,6 +12,8 @@ spark-shell --jars spawncamping-dds-3.0.0_2.10.jar
 import de.frosner.dds.core.DDS._
 ```
 
+Note: This version of DDS is built and tested against Spark 1.4.0.
+
 ## The Web UI
 
 DDS comes with a lightweight web server that serves the results and charts to your browser. It pushes JSON objects to the JavaScript front-end that will then display them using HTML, CSS and SVG. The server needs to be started once after the Spark shell has loaded. It can be used for the entire session. However, you can stop and restart it as often as you like. 
