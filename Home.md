@@ -2,7 +2,7 @@
 
 ### Data-Driven Spark 3.x (Spark 1.4.x)
 
-- [User Guide (Data-Driven Spark 3.0.0 - Latest Release)](User-Guide)  
+- [User Guide (Data-Driven Spark 3.0.1 - Latest Release)](User-Guide)  
 
 ### Data-Driven Spark 2.x (Spark 1.3.x)
 
