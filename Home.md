@@ -1,5 +1,9 @@
 ## User Guides
 
+### Data-Driven Spark 4.x (Spark 1.5.x)
+
+This version is still a pre-release. Please refer to the README file and source code for documentation.
+
 ### Data-Driven Spark 3.x (Spark 1.4.x)
 
 - [User Guide (Data-Driven Spark 3.0.1 - Latest Release)](User-Guide)  
